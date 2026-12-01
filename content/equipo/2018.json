@@ -1,0 +1,79 @@
+{
+  "anio": "2018",
+  "foto": "/assets/img/equipo-2018.jpg",
+  "grupos": [
+    {
+      "nombre": "Comisión directiva",
+      "integrantes": [
+        "Susana Allori",
+        "Natalia González",
+        "María Magdalena Masera",
+        "Ornella Matarozzo",
+        "Mariano Medina",
+        "Ignacio Scerbo",
+        "Soledad Rebelles"
+      ]
+    },
+    {
+      "nombre": "Miembros titulares activos",
+      "integrantes": [
+        "Susana Allori",
+        "Cecilia Bettolli",
+        "María Elisa Bettolli",
+        "Malaika Bournichon",
+        "Lorena Borredá",
+        "Jesica Cordi",
+        "Juliana De Diego",
+        "Laura Escudero Tobler",
+        "Mariana González",
+        "Natalia González",
+        "Serena Jara Melagrani",
+        "Rubén López",
+        "María Magdalena Masera",
+        "Lucrecia Matarozzo",
+        "Ornella Matarozzo",
+        "Mariano Medina",
+        "Florencia Ortiz",
+        "Gabriela Peralta",
+        "Soledad Rebelles",
+        "Cinthia Ríos",
+        "Carolina Rossi",
+        "Valentina Saban",
+        "Teresa Sassarolli",
+        "Ignacio Scerbo",
+        "Clarisa Valdez"
+      ]
+    },
+    {
+      "nombre": "Equipos de voluntarios",
+      "integrantes": [
+        "Viviana Aguirre (Biblioteca)",
+        "Yamila Benavidez (Puesto de los Libros)",
+        "María José Calderón (Puesto de los Libros)",
+        "Javier Colque (Puesto de los Libros)",
+        "María del Carmen Gil Solá (Biblioteca)",
+        "Guadalupe Carrasco (Biblioteca)",
+        "Carolina Giménez (Puesto de los Libros)",
+        "Cecilia Leonardo (Puesto de los Libros)",
+        "Candelaria Lobos (Biblioteca)",
+        "Melisa Gisela Maina (Biblioteca)",
+        "Gimena Reynoso (Puesto de los Libros)",
+        "Luana Schattovich (Biblioteca)",
+        "Griselda Toledo (Biblioteca)"
+      ]
+    },
+    {
+      "nombre": "Otros colaboradores",
+      "integrantes": [
+        "María Teresa Andruetto",
+        "Candela Allende (Video Mes del libro Infantil)",
+        "Julia Duelli (Yupanqui con los niños)",
+        "Juan Maieron (Informática web)",
+        "Graciela Miguez (Biblioteca)",
+        "Fanny Pedraza (Mantenimiento)",
+        "Julieta Sáez (Jornadas, Simposio)",
+        "Juan M. Spicogna (Yupanqui con los niños)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+# Panel de contenidos de CEDILIJ (Sveltia CMS).
+# Lo que se carga acá se guarda como archivos JSON en content/, y
+# scripts/build-contenido.mjs arma con eso las páginas del sitio.
+
+backend:
+  name: github
+  repo: casandra22/pruebacedi
+  branch: main
+
+media_folder: /assets/img/subidas
+public_folder: /assets/img/subidas
+
+collections:
+  - name: novedades
+    label: Novedades
+    label_singular: Novedad
+    description: Actividades y noticias. Las tres más recientes aparecen también en el inicio.
+    folder: content/novedades
+    format: json
+    create: true
+    identifier_field: titulo
+    slug: "{{slug}}"
+    summary: "{{fecha}} · {{titulo}}"
+    sortable_fields: [fecha, titulo]
+    fields:
+      - name: titulo
+        label: Título
+        widget: string
+      - name: fecha
+        label: Fecha
+        widget: datetime
+        type: date
+        hint: Ordena las novedades en la página (la más nueva, primero).
+      - name: tipo
+        label: Tipo
+        widget: select
+        default: actividad
+        options:
+          - { label: Actividad, value: actividad }
+          - { label: Noticia, value: noticia }
+      - name: resumen
+        label: Resumen
+        widget: text
+        hint: Una o dos oraciones. Es lo que se ve en la tarjeta del inicio.
+      - name: cuerpo
+        label: Texto completo
+        widget: text
+        hint: "Cada renglón es un párrafo. Para hacer una lista, empezá cada renglón con un guion y un espacio (- ). Los links se activan solos."
+      - name: imagen
+        label: Foto
+        widget: image
+        required: false
+        media_folder: /assets/img/novedades
+        public_folder: /assets/img/novedades
+      - name: imagen_alt
+        label: Descripción de la foto
+        widget: string
+        required: false
+        hint: "Para quienes no pueden ver la imagen: contá qué se ve en ella. Máximo 150 caracteres."
+        pattern: ['^.{0,150}$', 'Tiene que tener 150 caracteres o menos.']
+      - name: link_texto
+        label: Texto del link (opcional)
+        widget: string
+        required: false
+        hint: 'Por ejemplo: "Inscribite acá". Si lo dejás vacío, se muestra la dirección del link.'
+      - name: link_url
+        label: Dirección del link (opcional)
+        widget: string
+        required: false
+        hint: Tiene que empezar con https://
+        pattern: ['^(https?://.+)?$', 'Tiene que empezar con http:// o https://']
+
+  - name: equipo
+    label: Equipo
+    label_singular: Año
+    description: "Una ficha por año. El año más reciente se muestra como el equipo actual; los anteriores quedan en el archivo de la página. Para un año nuevo, conviene duplicar la ficha del año anterior y ajustar los cambios."
+    folder: content/equipo
+    format: json
+    create: true
+    identifier_field: anio
+    slug: "{{slug}}"
+    summary: "Equipo {{anio}}"
+    sortable_fields: [anio]
+    fields:
+      - name: anio
+        label: Año
+        widget: string
+        hint: Las cuatro cifras, por ejemplo 2026.
+        pattern: ['^[0-9]{4}$', 'Escribí el año con cuatro cifras, por ejemplo 2026.']
+      - name: foto
+        label: Foto grupal (opcional)
+        widget: image
+        required: false
+        media_folder: /assets/img/equipo
+        public_folder: /assets/img/equipo
+      - name: grupos
+        label: Grupos
+        label_singular: grupo
+        widget: list
+        summary: "{{nombre}}"
+        fields:
+          - name: nombre
+            label: Nombre del grupo
+            widget: string
+            hint: 'Por ejemplo: "Comisión ejecutiva" o "Miembros titulares".'
+          - name: integrantes
+            label: Integrantes
+            label_singular: integrante
+            widget: list
+            required: false
+            hint: 'Una persona por casillero; con "Añadir integrante" sumás otra, y se pueden arrastrar para cambiar el orden. Si el grupo queda vacío, en el año actual se muestra "(a completar)".'
+
+  - name: historico
+    label: Fundadoras y honoraries
+    files:
+      - name: fundadoras-honoraries
+        label: Fundadoras y honoraries
+        file: content/fundadoras-honoraries.json
+        fields:
+          - name: fundadoras
+            label: Miembros fundadoras
+            label_singular: fundadora
+            widget: list
+          - name: honoraries
+            label: Miembros honoraries
+            label_singular: honorarie
+            widget: list
+            summary: "{{nombre}}"
+            fields:
+              - name: nombre
+                label: Nombre
+                widget: string
+              - name: foto
+                label: Foto de homenaje (opcional)
+                widget: image
+                required: false
+                media_folder: /assets/img/equipo
+                public_folder: /assets/img/equipo
+              - name: foto_alt
+                label: Descripción de la foto
+                widget: string
+                required: false
+                hint: Máximo 150 caracteres.
+                pattern: ['^.{0,150}$', 'Tiene que tener 150 caracteres o menos.']
+
+  - name: articulos
+    label: Artículos académicos
+    label_singular: Artículo
+    description: La página arma sola la cita y ordena los artículos por año.
+    folder: content/articulos
+    format: json
+    create: true
+    identifier_field: titulo
+    slug: "{{slug}}"
+    summary: "{{anio}} · {{autores}} · {{titulo}}"
+    sortable_fields: [anio, autores, titulo]
+    fields:
+      - name: autores
+        label: Autor/es
+        widget: string
+        hint: 'Apellido, Nombre. Si son varias personas: "Ortiz, Florencia y Flores, Ana".'
+      - name: anio
+        label: Año
+        widget: string
+        hint: Las cuatro cifras, por ejemplo 2026.
+        pattern: ['^[0-9]{4}$', 'Escribí el año con cuatro cifras, por ejemplo 2026.']
+      - name: titulo
+        label: Título
+        widget: string
+      - name: publicacion
+        label: Dónde se publicó (opcional)
+        widget: string
+        required: false
+        hint: 'Por ejemplo: "Revista Páginas de Guarda n.º 1, otoño 2006".'
+      - name: enlace
+        label: Link al artículo
+        widget: string
+        required: false
+        hint: Pegá el link, o dejalo vacío y subí el PDF en el campo de abajo.
+        pattern: ['^(https?://.+)?$', 'Tiene que empezar con http:// o https://']
+      - name: archivo
+        label: PDF del artículo (opcional)
+        widget: file
+        required: false
+        accept: .pdf
+        hint: Si subís el PDF, el sitio lo usa en lugar del link.
+        media_folder: /assets/docs/articulos
+        public_folder: /assets/docs/articulos

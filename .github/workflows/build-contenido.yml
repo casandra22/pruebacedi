@@ -1,0 +1,45 @@
+name: Actualizar contenido del panel
+
+# Cada vez que alguien publica desde el panel (/admin/), Sveltia CMS guarda
+# los cambios en content/ y este workflow regenera las páginas.
+# No usa horarios programados, así que GitHub no lo desactiva por inactividad.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "content/**"
+      - "scripts/build-contenido.mjs"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-contenido
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Generar las páginas y subirlas
+        run: |
+          node scripts/build-contenido.mjs
+          if [ -z "$(git status --porcelain novedades.html index.html equipo.html articulos-academicos.html)" ]; then
+            echo "Sin cambios en las páginas."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add novedades.html index.html equipo.html articulos-academicos.html
+          git commit -m "Actualizar páginas desde el panel de contenidos"
+          git pull --rebase
+          git push

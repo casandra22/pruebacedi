@@ -1,0 +1,49 @@
+{
+  "anio": "2026",
+  "foto": "",
+  "grupos": [
+    {
+      "nombre": "Comisión ejecutiva",
+      "integrantes": [
+        "Malaika Bournichon",
+        "Magdalena Rodríguez"
+      ]
+    },
+    {
+      "nombre": "Miembros titulares",
+      "integrantes": [
+        "Viviana Aguirre",
+        "Susana Allori",
+        "Cecilia Bettolli",
+        "María Elisa Bettolli",
+        "Lorena Borredá",
+        "Guadalupe Carrasco",
+        "Javier Colque",
+        "Jesica Cordi",
+        "Juliana De Diego",
+        "Laura Escudero Tobler",
+        "Carolina Giménez",
+        "Mariana González",
+        "Natalia González",
+        "Serena Jara Melagrani",
+        "Rubén López",
+        "Cecilia Leonardo",
+        "Melisa Gisela Maina",
+        "María Magdalena Masera",
+        "Lucrecia Matarozzo",
+        "Ornella Matarozzo",
+        "Mariano Medina",
+        "Florencia Ortiz",
+        "Gabriela Peralta",
+        "Soledad Rebelles",
+        "Cinthia Ríos",
+        "Carolina Rossi",
+        "Valentina Saban",
+        "Teresa Sassarolli",
+        "Ignacio Scerbo",
+        "Luana Schattovch",
+        "Clarisa Valdéz"
+      ]
+    }
+  ]
+}

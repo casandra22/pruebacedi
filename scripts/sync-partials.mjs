@@ -1,7 +1,7 @@
 // Genera el header y el footer de las 12 páginas a partir de una única
 // fuente acá abajo (NAV), para no tener que editar el menú/footer a mano
 // en cada archivo. Sin dependencias externas, mismo criterio que
-// build-novedades.mjs. Ver .claude/NO_NEGOCIABLES.md.
+// build-contenido.mjs. Ver .claude/NO_NEGOCIABLES.md.
 //
 // Uso: node scripts/sync-partials.mjs
 //

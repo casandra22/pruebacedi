@@ -1423,8 +1423,8 @@ main > section:last-of-type {
   border-radius: 2px;
 }
 
-/* Variantes de color según el tipo de novedad (columna "tipo" del
-   Google Sheet: Noticia o Actividad). */
+/* Variantes de color según el tipo de novedad (campo "Tipo" del
+   panel: Noticia o Actividad). */
 .news-tag--noticia {
   color: var(--color-primary-dark);
 }

@@ -1,0 +1,86 @@
+{
+  "anio": "2020",
+  "foto": "/assets/img/equipo-2020.jpg",
+  "grupos": [
+    {
+      "nombre": "Comisión ejecutiva ampliada",
+      "integrantes": [
+        "Susana Allori",
+        "Lorena Borreda",
+        "Javier Colque",
+        "Natalia González",
+        "Cecilia Leonardo",
+        "Rubén López",
+        "Magdalena Masera",
+        "Ornella Matarozzo",
+        "Mariano Medina",
+        "Soledad Rebelles",
+        "Carolina Rossi"
+      ]
+    },
+    {
+      "nombre": "Miembros titulares",
+      "integrantes": [
+        "Viviana Aguirre",
+        "Susana Allori",
+        "Cecilia Bettolli",
+        "María Elisa Bettolli",
+        "Malaika Bournichon",
+        "Lorena Borredá",
+        "Guadalupe Carrasco",
+        "Javier Colque",
+        "Jesica Cordi",
+        "Juliana De Diego",
+        "Laura Escudero Tobler",
+        "Carolina Giménez",
+        "Mariana González",
+        "Natalia González",
+        "Serena Jara Melagrani",
+        "Rubén López",
+        "Cecilia Leonardo",
+        "Melisa Gisela Maina",
+        "María Magdalena Masera",
+        "Lucrecia Matarozzo",
+        "Ornella Matarozzo",
+        "Mariano Medina",
+        "Florencia Ortiz",
+        "Gabriela Peralta",
+        "Soledad Rebelles",
+        "Cinthia Ríos",
+        "Magdalena Rodríguez",
+        "Carolina Rossi",
+        "Valentina Saban",
+        "Teresa Sassarolli",
+        "Ignacio Scerbo",
+        "Luana Schattovch",
+        "Clarisa Valdéz"
+      ]
+    },
+    {
+      "nombre": "Miembros adherentes",
+      "integrantes": [
+        "Juan Allende (Redes)",
+        "Gabriela Barrera (Redes)",
+        "María del Carmen Gil Solá (Biblioteca)",
+        "Sylvia Figueroa (Biblioteca)",
+        "Rocío Palavecino (Biblioteca)",
+        "Lucía Sesini (Biblioteca)",
+        "Nicolás Ravasi (Redes)",
+        "Gimena Reynoso (El Puesto de los Libros)",
+        "Sandra Tejerina (El Puesto de los Libros)"
+      ]
+    },
+    {
+      "nombre": "Otros colaboradores",
+      "integrantes": [
+        "María Teresa Andruetto",
+        "Renzo Blanc (Video)",
+        "Luis Imhoff (Puesto de los Libros)",
+        "Betiana Leonardo (Puesto de los Libros)",
+        "Juan Maieron (Informática web)",
+        "Sebastián Pansa (Lecturas Silvestres)",
+        "Fanny Pedraza (Mantenimiento sede)"
+      ]
+    }
+  ]
+}

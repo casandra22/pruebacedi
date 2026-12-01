@@ -1,0 +1,104 @@
+{
+  "anio": "2019",
+  "foto": "/assets/img/equipo-2019.jpg",
+  "grupos": [
+    {
+      "nombre": "Comisión directiva",
+      "integrantes": [
+        "Susana Allori",
+        "Lorena Borredá",
+        "Natalia González",
+        "María Magdalena Masera",
+        "Mariano Medina",
+        "Soledad Rebelles",
+        "Clarisa Valdés"
+      ]
+    },
+    {
+      "nombre": "Miembros titulares activos",
+      "integrantes": [
+        "Susana Allori",
+        "Cecilia Bettolli",
+        "María Elisa Bettolli",
+        "Malaika Bournichon",
+        "Lorena Borredá",
+        "Guadalupe Carrasco",
+        "Javier Colque",
+        "Jesica Cordi",
+        "Juliana De Diego",
+        "Laura Escudero Tobler",
+        "Mariana González",
+        "Natalia González",
+        "Serena Jara Melagrani",
+        "Cecilia Leonardo",
+        "Rubén López",
+        "Melisa Gisela Maina",
+        "María Magdalena Masera",
+        "Lucrecia Matarozzo",
+        "Ornella Matarozzo",
+        "Mariano Medina",
+        "Florencia Ortiz",
+        "Gabriela Peralta",
+        "Soledad Rebelles",
+        "Cinthia Ríos",
+        "Carolina Rossi",
+        "Valentina Saban",
+        "Teresa Sassarolli",
+        "Ignacio Scerbo",
+        "Clarisa Valdez"
+      ]
+    },
+    {
+      "nombre": "Equipo de voluntarios",
+      "integrantes": [
+        "Viviana Aguirre (Biblioteca)",
+        "Sofía Choque (Pasante Biblioteca)",
+        "María del Carmen Gil Solá (Biblioteca)",
+        "Sylvia Figueroa (Biblioteca)",
+        "Rocío Palavecino (Biblioteca)",
+        "Gimena Reynoso (Puesto de los Libros)",
+        "Magdalena Rodríguez (Biblioteca)",
+        "Lucía Sesini (Biblioteca)",
+        "Luana Schattovich (Puesto de los libros)"
+      ]
+    },
+    {
+      "nombre": "Otros colaboradores",
+      "integrantes": [
+        "Biblioteca Arcasol (Antojolías)",
+        "Sergio Aguirre (Jornadas)",
+        "Eugenia Almeida (Jornadas)",
+        "María Teresa Andruetto",
+        "Renzo Blanc (Video Antojolías)",
+        "Guillo Bonaparte (Jornadas)",
+        "Canela (Antojolías)",
+        "Florencia Constable (Kermés)",
+        "Valeria Daveloza (Act. Puesto)",
+        "Laura Devetach (Antojolías)",
+        "Karina Fraccarolli (Antojolías)",
+        "Marta Frasson y equipo (Jornadas)",
+        "Florencia Gattari (Jornadas)",
+        "Laura Giussani (ALIJA, Jornadas)",
+        "Alejandro Guillermet (Antojolías)",
+        "Mariano Horenstein (Jornadas)",
+        "Mónika Klibasnsky (Jornadas)",
+        "La Grieta de La Plata (Antojolías)",
+        "Lilia Lardone (Jornadas)",
+        "Juan Lima (Jornadas)",
+        "Jorge Luján (Jornadas)",
+        "Juan Maieron (Informática web)",
+        "Agustina Merro (Mesas, Jornadas)",
+        "Graciela Miguez (Biblioteca)",
+        "Elsa Olmos (Contadora)",
+        "Cecilia Pacella (Jornadas)",
+        "Fanny Pedraza (Mantenimiento sede)",
+        "Georgina Ravassi (Mateando)",
+        "Lucía Robledo (Dossier Seminarios LIJ)",
+        "Gustavo Roldán Devetach (Antojolías)",
+        "Julieta Sáez (Jornadas)",
+        "Daniela Senky (Jornadas)",
+        "Alejandra Toledo (Act. Puesto)"
+      ]
+    }
+  ]
+}
