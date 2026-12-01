@@ -220,7 +220,6 @@ p {
    el fondo (¡el teal y el azul tienen casi la misma luminosidad!,
    ratio ~1.2:1 — muy por debajo del 3:1 que pide WCAG 1.4.11): se
    fuerza un foco blanco en esas zonas. */
-.cta-band :focus-visible,
 .site-footer :focus-visible,
 .hero :focus-visible {
   outline-color: #fff;
@@ -728,16 +727,6 @@ main > section:last-of-type {
   background: var(--color-primary-tint);
 }
 
-.btn-accent {
-  background: var(--color-accent);
-  color: #fff;
-}
-
-.btn-accent:hover,
-.btn-accent:focus-visible {
-  background: var(--color-accent-dark);
-}
-
 .btn:disabled {
   opacity: 0.7;
   cursor: not-allowed;
@@ -900,33 +889,6 @@ main > section:last-of-type {
   height: clamp(2.5rem, 6vw, 5rem);
 }
 
-
-/* ---------- Stats ---------- */
-.stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-  gap: var(--space-4);
-}
-
-.stat {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: var(--space-4);
-  text-align: center;
-}
-
-.stat strong {
-  display: block;
-  font-family: var(--font-heading);
-  font-size: 2.2rem;
-  color: var(--color-accent-dark);
-}
-
-.stat span {
-  color: var(--color-ink-soft);
-  font-size: 0.95rem;
-}
 
 /* ---------- Cards ----------
    Tratamiento tipo "tarjeta pineada en un corcho": fondo sólido de
@@ -1203,17 +1165,6 @@ main > section:last-of-type {
   outline-color: #fff;
 }
 
-/* Excepción puntual: tarjeta de Biblioteca en Inicio, forzada a verde
-   (no le toca por posición) para que combine con el botón de Catálogo. */
-.card-grid > .card.card--gold {
-  background: var(--color-green);
-  color: #fff;
-}
-
-.card-grid > .card.card--gold::before {
-  background-image: url("../img/bg-texture-verde.jpg");
-}
-
 .card-icon {
   width: 2.25rem;
   height: 2.25rem;
@@ -1236,86 +1187,6 @@ main > section:last-of-type {
 
 .card p:last-child {
   margin-bottom: 0;
-}
-
-/* ---------- Servicios: desplegables ----------
-   Fila de ancho completo, beige/hueso liso (sin el ciclo de color de
-   .card) — <details>/<summary> nativo, sin JS. Cerrado se ve título +
-   destinataries + resumen de una línea; abierto suma duración y
-   descripción completa. */
-.service-accordion {
-  display: grid;
-  gap: var(--space-4);
-  margin-top: var(--space-5);
-}
-
-.service-item {
-  background: var(--color-surface);
-  color: var(--color-ink);
-  border: 1px solid var(--color-border);
-  border-radius: 0.4rem;
-  box-shadow: 5px 5px 0 var(--color-shadow-card);
-  transition: transform var(--transition), box-shadow var(--transition);
-}
-
-.service-item:hover,
-.service-item:focus-within {
-  transform: translateY(-3px);
-  box-shadow: 8px 8px 0 var(--color-shadow-card);
-}
-
-.service-item :focus-visible {
-  outline-color: var(--color-ink);
-}
-
-.service-item-summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  padding: var(--space-4);
-  cursor: pointer;
-  list-style: none;
-}
-
-.service-item-summary::-webkit-details-marker {
-  display: none;
-}
-
-.service-item-heading {
-  display: grid;
-  gap: 0.2rem;
-}
-
-.service-item-title {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 1.1rem;
-}
-
-.service-item-destinataries,
-.service-item-resumen {
-  display: block;
-  font-size: 0.9rem;
-}
-
-.service-item-chevron {
-  flex-shrink: 0;
-  transition: transform var(--transition);
-}
-
-.service-item[open] .service-item-chevron {
-  transform: rotate(180deg);
-}
-
-.service-item-body {
-  padding: 0 var(--space-4) var(--space-4);
-  display: grid;
-  gap: var(--space-2);
-}
-
-.service-item-body p {
-  margin: 0;
 }
 
 /* ---------- Novedades ---------- */
@@ -2144,15 +2015,6 @@ main > section:last-of-type {
   font-size: 0.92rem;
 }
 
-.news-empty,
-.news-error {
-  border: 1px dashed var(--color-border);
-  border-radius: var(--radius-md);
-  padding: var(--space-5);
-  text-align: center;
-  color: var(--color-ink-soft);
-}
-
 /* ---------- Canal de WhatsApp (Inicio) ----------
    Recuadro centrado inspirado en el bloque final de tekmaneducation.com
    (caja de color con un ícono "volando" en una esquina) — mismo tipo
@@ -2328,7 +2190,6 @@ main > section:last-of-type {
 .news-grid > [data-animate]:nth-child(1),
 .info-list > [data-animate]:nth-child(1),
 .faq-zigzag > [data-animate]:nth-child(1),
-.service-accordion > [data-animate]:nth-child(1),
 .pillars-grid > [data-animate]:nth-child(1),
 .service-grid > [data-animate]:nth-child(1) {
   transition-delay: 0ms;
@@ -2337,7 +2198,6 @@ main > section:last-of-type {
 .news-grid > [data-animate]:nth-child(2),
 .info-list > [data-animate]:nth-child(2),
 .faq-zigzag > [data-animate]:nth-child(2),
-.service-accordion > [data-animate]:nth-child(2),
 .pillars-side > [data-animate]:nth-child(1),
 .service-grid > [data-animate]:nth-child(2) {
   transition-delay: 90ms;
@@ -2346,7 +2206,6 @@ main > section:last-of-type {
 .news-grid > [data-animate]:nth-child(3),
 .info-list > [data-animate]:nth-child(3),
 .faq-zigzag > [data-animate]:nth-child(3),
-.service-accordion > [data-animate]:nth-child(3),
 .pillars-side > [data-animate]:nth-child(2),
 .service-grid > [data-animate]:nth-child(3) {
   transition-delay: 180ms;
@@ -2355,7 +2214,6 @@ main > section:last-of-type {
 .news-grid > [data-animate]:nth-child(4),
 .info-list > [data-animate]:nth-child(4),
 .faq-zigzag > [data-animate]:nth-child(4),
-.service-accordion > [data-animate]:nth-child(4),
 .service-grid > [data-animate]:nth-child(4) {
   transition-delay: 270ms;
 }
@@ -2363,14 +2221,12 @@ main > section:last-of-type {
 .news-grid > [data-animate]:nth-child(5),
 .info-list > [data-animate]:nth-child(5),
 .faq-zigzag > [data-animate]:nth-child(5),
-.service-accordion > [data-animate]:nth-child(5),
 .service-grid > [data-animate]:nth-child(5) {
   transition-delay: 360ms;
 }
 .card-grid > [data-animate]:nth-child(6),
 .info-list > [data-animate]:nth-child(6),
 .faq-zigzag > [data-animate]:nth-child(6),
-.service-accordion > [data-animate]:nth-child(6),
 .service-grid > [data-animate]:nth-child(6) {
   transition-delay: 450ms;
 }
