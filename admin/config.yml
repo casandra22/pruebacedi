@@ -25,7 +25,11 @@ collections:
     identifier_field: titulo
     slug: "{{slug}}"
     summary: "{{fecha}} · {{titulo}}"
-    sortable_fields: [fecha, titulo]
+    sortable_fields:
+      fields: [fecha, titulo]
+      default:
+        field: fecha
+        direction: descending
     fields:
       - name: titulo
         label: Título
@@ -84,7 +88,11 @@ collections:
     identifier_field: anio
     slug: "{{slug}}"
     summary: "Equipo {{anio}}"
-    sortable_fields: [anio]
+    sortable_fields:
+      fields: [anio]
+      default:
+        field: anio
+        direction: descending
     fields:
       - name: anio
         label: Año
@@ -157,7 +165,11 @@ collections:
     identifier_field: titulo
     slug: "{{slug}}"
     summary: "{{anio}} · {{autores}} · {{titulo}}"
-    sortable_fields: [anio, autores, titulo]
+    sortable_fields:
+      fields: [anio, autores, titulo]
+      default:
+        field: anio
+        direction: descending
     fields:
       - name: autores
         label: Autor/es
