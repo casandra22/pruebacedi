@@ -1,13 +1,15 @@
 /* =========================================================
    CEDILIJ — Hoja de estilos base
-   Paleta basada en las piezas reales de Instagram de CEDILIJ
-   (flyers a color + isotipo del pájaro). Tipografía: Poppins
-   (gratuita) para títulos, Inter para cuerpo. Ver .claude/NO_NEGOCIABLES.md
+   Paleta tomada de los fondos/texturas oficiales de CEDILIJ
+   (D:\Documents\CEDILIJ\fondos tm: azul, rojo y verde "gallo"
+   muestreados de esos archivos; el dorado anterior se retiró y
+   sus usos pasaron al verde). Tipografía: Poppins (gratuita)
+   para títulos, Inter para cuerpo. Ver .claude/NO_NEGOCIABLES.md
    ========================================================= */
 
 /* ---------- Tokens ---------- */
 :root {
-  /* Color — constantes de marca: negro, crema, dorado (logo) */
+  /* Color — constantes de marca: negro, crema */
   --color-ink: #1a1a1a;
   --color-ink-soft: #55504a;
   --color-bg: #f6f1e3;
@@ -23,25 +25,27 @@
   --bg-pattern-birds-alt: url("../img/bg-pattern-cream-alt.svg");
   --bg-pattern-birds-size: 1900px 1900px;
 
-  /* Azul: un solo azul para todo (hero, cta, botones, footer) */
-  --color-primary: #1f4270;
-  --color-primary-dark: #15304f;
-  --color-primary-tint: #e1eaf5;
+  /* Azul: un solo azul para todo (hero, cta, botones, footer).
+     Valor oficial exacto: #1c67c5. Pasa 4.5:1 de contraste (WCAG AA)
+     con texto blanco (5.53:1) y como link sobre crema (4.90:1), sin
+     necesidad de oscurecerlo. */
+  --color-primary: #1c67c5;
+  --color-primary-dark: #11407a;
+  --color-primary-tint: #e6ecf4;
 
-  /* Rojo: acento / CTA puntual */
-  --color-accent: #d8382c;
-  --color-accent-dark: #a82c22;
-  --color-accent-tint: #f8deda;
+  /* Rojo: acento / CTA puntual — valor oficial exacto: #d43b22. */
+  --color-accent: #d43b22;
+  --color-accent-dark: #942918;
+  --color-accent-tint: #f4e9e7;
 
-  /* Verde: acento de categoría */
-  --color-green: #3b8c68;
-  --color-green-dark: #2c6b4e;
-  --color-green-tint: #dceee4;
-
-  /* Dorado: color del isotipo, acento decorativo */
-  --color-gold: #e8b923;
-  --color-gold-dark: #a9800e;
-  --color-gold-tint: #fbf0d2;
+  /* Verde: acento de categoría y reemplazo del dorado anterior (mismo
+     rol decorativo que tenía el dorado: step-marks, tarjetas,
+     nav-catalog-btn, etc. — ver usos de --color-green más abajo).
+     Valor oficial exacto: #389e6b (el verde apagado/jade de FONDO5
+     verde.png, no el "verde gallo" más teal que se había usado primero). */
+  --color-green: #389e6b;
+  --color-green-dark: #266b49;
+  --color-green-tint: #e6efeb;
 
   --color-focus: #1d7a6b;
 
@@ -278,26 +282,32 @@ main > section:last-of-type {
   border-radius: var(--radius-sm);
 }
 
-/* Etiqueta simple con un guioncito, no la típica píldora de badge */
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5em;
-  font-family: var(--font-heading);
-  color: var(--color-accent-dark);
-  font-size: 0.95rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  margin-bottom: var(--space-3);
+/* Títulos de página y de sección en rojo, con un guioncito debajo
+   (en lugar de una etiqueta chica arriba). El rojo sobre crema da
+   4.18:1, suficiente para texto grande (AA pide 3:1). */
+.page-hero h1,
+.section-head h2,
+.service-dialog-body h2 {
+  color: var(--color-accent);
 }
 
-.eyebrow::before {
+.page-hero h1::after,
+.section-head h2::after,
+.service-dialog-body h2::after {
   content: "";
-  width: 1.5em;
+  display: block;
+  width: 1.75rem;
   height: 3px;
-  background: currentColor;
+  margin-top: var(--space-3);
+  background: var(--color-accent);
   border-radius: 2px;
+}
+
+/* En negro (el guioncito sigue rojo): el título principal de cada
+   página y los títulos de sección del inicio. */
+.page-hero h1,
+.hero ~ section .section-head h2 {
+  color: var(--color-ink);
 }
 
 .visually-hidden {
@@ -337,7 +347,7 @@ main > section:last-of-type {
 
 .site-header.hero-transparent .nav-menu a[aria-current="page"] {
   color: #fff;
-  border-bottom-color: var(--color-gold);
+  border-bottom-color: var(--color-green);
 }
 
 .site-header.hero-transparent .nav-toggle {
@@ -345,9 +355,10 @@ main > section:last-of-type {
   color: #fff;
 }
 
-/* Botón "Catálogo": naranja/rojo (mismo color que subraya la sección
-   activa) sobre header crema, dorado (ídem) sobre el header
-   transparente del hero azul. */
+/* Botón "Catálogo": rojo (mismo color que subraya la sección activa),
+   igual sobre header crema que sobre el header transparente del hero
+   — ya no hace falta un color distinto arriba del hero verde, el rojo
+   contrasta bien contra los dos. */
 .nav-menu .nav-catalog-btn {
   display: inline-flex;
   align-items: center;
@@ -366,21 +377,12 @@ main > section:last-of-type {
   color: #fff;
 }
 
-.site-header.hero-transparent .nav-menu .nav-catalog-btn {
-  background: var(--color-gold);
-  color: var(--color-ink);
-}
-
-.site-header.hero-transparent .nav-menu .nav-catalog-btn:hover,
-.site-header.hero-transparent .nav-menu .nav-catalog-btn:focus-visible {
-  background: var(--color-gold-dark);
-  color: #fff;
-}
-
 .nav-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  max-width: var(--container-w);
+  margin-inline: auto;
   padding-inline: var(--space-4);
   padding-block: var(--space-3);
   gap: var(--space-4);
@@ -745,28 +747,31 @@ main > section:last-of-type {
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
-  background-color: var(--color-primary);
+  background-color: var(--color-green);
   display: flex;
   align-items: center;
-  min-height: 68vh;
-  padding-block: calc(var(--space-7) + 2rem) calc(var(--space-7) + 2.5rem);
+  padding-block: calc(var(--space-7) + 2rem) calc(var(--space-7) + 3rem);
   overflow: hidden;
   margin-bottom: -1px; /* evita una línea de 1px del bg de la página entre el hero y la onda */
 }
 
-/* Textura del azul: las 4 formas de tinta de bg-pattern-marks.png
-   (blancas, sobre transparente) tileadas y aclaradas con opacidad
-   baja, en vez de la foto con grano horneada que había antes
-   (hero-bg.jpg, ya sin uso) — mucho más sutil y, al ser un patrón que
-   se repite, escala sola a cualquier alto de sección sin estirarse. */
+/* Fondo oficial de CEDILIJ (D:\Documents\CEDILIJ\fondos tm\FONDO5
+   verde.png), sin blend ni opacidad reducida: la imagen tal cual el
+   archivo original, a pantalla completa (cover), para que el color se
+   vea exactamente igual al de la carpeta de texturas — a pedido
+   explícito, después de que el multiply (aunque fuera sutil) se
+   notara como un verde distinto al de la imagen real. Esto hace que
+   en las franjas más claras de la textura el texto blanco quede por
+   debajo de 4.5:1 (WCAG AA); ya veníamos aceptando ese trade-off con
+   el verde liso (3.35:1) a pedido explícito, ver NO_NEGOCIABLES.md. */
 .hero::before {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: url("../img/bg-pattern-marks.png");
-  background-repeat: repeat;
-  background-size: 1070px 1070px;
-  opacity: 0.05;
+  background-image: url("../img/bg-texture-verde.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
   z-index: 0;
 }
 
@@ -776,7 +781,6 @@ main > section:last-of-type {
   width: 100%;
 }
 
-.hero-carousel,
 .hero-wave {
   z-index: 1;
 }
@@ -789,28 +793,27 @@ main > section:last-of-type {
   padding-top: calc(var(--space-7) + var(--header-h, 0px));
 }
 
-.hero .eyebrow {
-  color: var(--color-gold);
-}
-
 .hero h1 {
   color: #fff;
 }
 
+/* Blanco liso: el verde de fondo no deja margen para un tinte más
+   suave (ver comentario en .hero::before) — mismo criterio que
+   .pillar--gold. */
 .hero p {
-  color: #dce6f6;
+  color: #fff;
   font-size: 1.1rem;
 }
 
 .hero .btn-primary {
   background: var(--color-surface);
-  color: var(--color-primary);
+  color: var(--color-green-dark);
 }
 
 .hero .btn-primary:hover,
 .hero .btn-primary:focus-visible {
   background: var(--color-bg-alt);
-  color: var(--color-primary-dark);
+  color: var(--color-green-dark);
 }
 
 .hero .btn-outline {
@@ -825,16 +828,14 @@ main > section:last-of-type {
 
 .hero .container {
   position: relative;
-  max-width: none;
 }
 
 .hero-copy {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  width: 48%;
-  margin-inline: 0 auto;
+  align-items: flex-start;
+  text-align: left;
+  max-width: min(36rem, 55%);
 }
 
 .hero-copy h1 {
@@ -846,7 +847,6 @@ main > section:last-of-type {
 }
 
 .hero-copy .hero-actions {
-  justify-content: center;
   margin-top: var(--space-5);
   margin-bottom: 1.2rem;
 }
@@ -858,97 +858,31 @@ main > section:last-of-type {
   margin-top: var(--space-4);
 }
 
-/* ---------- Carrusel de fotos (hero) ----------
-   Scroll-snap nativo: funciona sin JS (swipe/scroll manual). El
-   avance automático es JS puro encima; se pausa solo con
-   hover/foco/touch y respeta prefers-reduced-motion. */
-/* Pegada al borde derecho, empieza justo debajo del menú (no detrás
-   — la barra queda azul sólida, sin la foto asomando) y se estira
-   más abajo del límite normal del hero: la onda (y el
-   overflow:hidden del .hero) la recortan por abajo, como en tekman —
-   no queda como una foto completa "flotando". */
-.hero-carousel {
+/* El pájaro del logo en grande, como ilustración a la derecha del
+   texto, alineado al borde derecho del contenido. */
+.hero-bird {
   position: absolute;
-  top: var(--header-h, 5rem);
-  right: 0;
-  bottom: -4rem;
-  width: 48%;
-  overflow: hidden;
+  top: 50%;
+  right: var(--space-4);
+  translate: 0 -55%;
+  width: min(30vw, 400px);
+  height: auto;
+  pointer-events: none;
 }
 
 @media (max-width: 55rem) {
-  .hero {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    /* El carrusel pasa a ir primero (order:-1, más abajo) y ocupa
-       todo el ancho; el padding superior pensado para centrar el
-       texto en desktop solo dejaría un hueco azul vacío antes. */
-    padding-block: 0 calc(var(--space-7) + 2.5rem);
-  }
-
-  /* Con JS, .hero-overlay (ver main.js) pisa el padding-top de
-     arriba por especificidad (.hero.hero-overlay > .hero). En
-     desktop ese padding extra separa el texto del header; en mobile
-     el primer elemento ya es el carrusel (order:-1), así que alcanza
-     con lo justo para no quedar tapado por el header. */
   .hero.hero-overlay {
-    padding-top: var(--header-h, 5rem);
+    padding-top: calc(var(--header-h, 5rem) + var(--space-5));
   }
 
   .hero-copy {
-    width: 100%;
     max-width: none;
-    margin-inline: auto;
   }
 
-  .hero-carousel {
-    position: static;
-    order: -1;
-    width: 100%;
-    /* Ojo: 4/5 coincidía exacto con el ratio de carrusel1.jpg y no
-       recortaba nada (se veía "entera"); un ratio más ancho que alto
-       fuerza un recorte real en cualquiera de las fotos del carrusel. */
-    aspect-ratio: 4 / 3;
-    margin-bottom: var(--space-4);
+  /* En mobile quedaría justo debajo del logo del menú, repetido. */
+  .hero-bird {
+    display: none;
   }
-}
-
-.hero-carousel-track {
-  display: flex;
-  height: 100%;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  scrollbar-width: none;
-}
-
-.hero-carousel-track::-webkit-scrollbar {
-  display: none;
-}
-
-.hero-carousel-slide {
-  flex: 0 0 100%;
-  height: 100%;
-  scroll-snap-align: start;
-}
-
-.hero-carousel-slide img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  display: block;
-}
-
-/* La foto de la biblioteca tiene lo más lindo (estantes, mesa) hacia
-   abajo; sin esto el recorte automático la centra y deja de más el
-   techo/las vigas de arriba. */
-.hero-carousel-slide img[src$="carrusel4.jpg"] {
-  object-position: center bottom;
 }
 
 .hero-wave {
@@ -1083,7 +1017,37 @@ main > section:last-of-type {
 }
 
 .pillar-body {
+  position: relative;
   padding: var(--space-4);
+}
+
+/* Mismo fondo oficial que hero/footer/CTA/page-hero, ver .hero::before
+   — imagen tal cual, sin blend ni opacidad reducida. */
+.pillar-body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+}
+
+.pillar--blue .pillar-body::before {
+  background-image: url("../img/bg-texture-azul.jpg");
+}
+
+.pillar--red .pillar-body::before {
+  background-image: url("../img/bg-texture-rojo.jpg");
+}
+
+.pillar--gold .pillar-body::before {
+  background-image: url("../img/bg-texture-verde.jpg");
+}
+
+.pillar-body > * {
+  position: relative;
+  z-index: 1;
 }
 
 .pillar--featured .pillar-body {
@@ -1107,27 +1071,23 @@ main > section:last-of-type {
   margin-bottom: 0;
 }
 
+/* Texto blanco liso (sin el tinte de color que había antes en el <p>):
+   con los 3 colores oficiales el tinte bajaba de 4.5:1 contra el
+   fondo plano en rojo y verde — más simple y seguro dejar todo en
+   blanco, igual que el h3. */
 .pillar--blue {
   background: var(--color-primary);
   color: #fff;
 }
 
-.pillar--blue p {
-  color: #dce6f6;
-}
-
 .pillar--red {
-  background: var(--color-accent-dark);
+  background: var(--color-accent);
   color: #fff;
 }
 
-.pillar--red p {
-  color: var(--color-accent-tint);
-}
-
 .pillar--gold {
-  background: var(--color-gold);
-  color: var(--color-ink);
+  background: var(--color-green);
+  color: #fff;
 }
 
 /* Formación y Promoción: en mobile se apilan como Biblioteca; a
@@ -1182,10 +1142,6 @@ main > section:last-of-type {
   outline-color: #fff;
 }
 
-.pillar--gold :focus-visible {
-  outline-color: var(--color-ink);
-}
-
 .card {
   position: relative;
   background: var(--color-primary);
@@ -1198,15 +1154,41 @@ main > section:last-of-type {
   transition: transform var(--transition), box-shadow var(--transition), rotate var(--transition), background var(--transition);
 }
 
+/* Mismo fondo oficial que hero/footer/CTA, ver .hero::before — imagen
+   tal cual, sin blend ni opacidad reducida. */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("../img/bg-texture-azul.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+}
+
+.card > * {
+  position: relative;
+  z-index: 1;
+}
+
 .card-grid > .card:nth-child(3n + 2) {
-  background: var(--color-accent-dark);
+  background: var(--color-accent);
   rotate: 0.6deg;
 }
 
+.card-grid > .card:nth-child(3n + 2)::before {
+  background-image: url("../img/bg-texture-rojo.jpg");
+}
+
 .card-grid > .card:nth-child(3n + 3) {
-  background: var(--color-gold);
-  color: var(--color-ink);
+  background: var(--color-green);
+  color: #fff;
   rotate: 0.4deg;
+}
+
+.card-grid > .card:nth-child(3n + 3)::before {
+  background-image: url("../img/bg-texture-verde.jpg");
 }
 
 .card:hover,
@@ -1216,25 +1198,20 @@ main > section:last-of-type {
   box-shadow: 8px 8px 0 var(--color-shadow-card);
 }
 
-/* Foco visible: blanco sobre los fondos oscuros, tinta oscura sobre
-   el dorado (claro) — mismo criterio WCAG 1.4.11 que hero/footer. */
+/* Foco visible: blanco sobre los tres fondos de color. */
 .card :focus-visible {
   outline-color: #fff;
 }
 
-.card-grid > .card:nth-child(3n + 3) :focus-visible {
-  outline-color: var(--color-ink);
-}
-
-/* Excepción puntual: tarjeta de Biblioteca en Inicio, en dorado (como
-   el botón de Catálogo) en vez del verde que le tocaría por posición. */
+/* Excepción puntual: tarjeta de Biblioteca en Inicio, forzada a verde
+   (no le toca por posición) para que combine con el botón de Catálogo. */
 .card-grid > .card.card--gold {
-  background: var(--color-gold);
-  color: var(--color-ink);
+  background: var(--color-green);
+  color: #fff;
 }
 
-.card-grid > .card.card--gold :focus-visible {
-  outline-color: var(--color-ink);
+.card-grid > .card.card--gold::before {
+  background-image: url("../img/bg-texture-verde.jpg");
 }
 
 .card-icon {
@@ -1423,7 +1400,7 @@ main > section:last-of-type {
   font-weight: 600;
 }
 
-/* Mismo lenguaje que .eyebrow (guioncito de color + texto, sin
+/* Guioncito de color + texto (sin
    badge/píldora con fondo tintado — ese patrón quedaba muy genérico). */
 .news-tag {
   display: inline-flex;
@@ -1522,10 +1499,29 @@ main > section:last-of-type {
 }
 
 .novedades-follow {
+  position: relative;
   background: var(--color-primary);
   color: #fff;
   border-radius: var(--radius-md);
   padding: var(--space-4);
+  overflow: hidden;
+}
+
+/* Mismo fondo oficial azul que hero/footer, ver .hero::before. */
+.novedades-follow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("../img/bg-texture-azul.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+}
+
+.novedades-follow > * {
+  position: relative;
+  z-index: 1;
 }
 
 .novedades-filter {
@@ -2058,7 +2054,7 @@ main > section:last-of-type {
 }
 
 .service-dialog-body h2 {
-  margin-top: var(--space-2);
+  margin-top: 0;
 }
 
 .service-dialog-actions {
@@ -2069,7 +2065,7 @@ main > section:last-of-type {
 }
 
 /* El tono rosado de .pillar-media--placeholder span está pensado para
-   fondos saturados (pilares azul/rojo/dorado); acá el placeholder
+   fondos saturados (pilares azul/rojo/verde); acá el placeholder
    está sobre un fondo neutro, hace falta un tono legible. */
 .service-card-media span,
 .service-dialog-media span {
@@ -2119,12 +2115,11 @@ main > section:last-of-type {
 }
 
 .step:nth-child(2) .step-mark {
-  background: var(--color-accent-dark);
+  background: var(--color-accent);
 }
 
 .step:nth-child(3) .step-mark {
-  background: var(--color-gold);
-  color: var(--color-ink);
+  background: var(--color-green);
 }
 
 .step h3 {
@@ -2153,25 +2148,25 @@ main > section:last-of-type {
    marca y el pájaro de CEDILIJ en vez de un cohete. */
 .whatsapp-cta {
   position: relative;
-  background-color: var(--color-accent-dark);
+  background-color: var(--color-accent);
   border-radius: var(--radius-lg);
   padding: var(--space-7) var(--space-5);
   text-align: center;
   color: #fff;
 }
 
-/* Misma textura clara del hero/footer (ver ahí). border-radius:
-   inherit en vez de overflow:hidden en .whatsapp-cta, porque el
-   pájaro decorativo flota a propósito medio afuera de la caja. */
+/* Fondo oficial rojo (FONDO5 Rojo.png, ver comentario en .hero::before).
+   border-radius: inherit en vez de overflow:hidden en .whatsapp-cta,
+   porque el pájaro decorativo flota a propósito medio afuera de la caja. */
 .whatsapp-cta::before {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background-image: url("../img/bg-pattern-marks.png");
-  background-repeat: repeat;
-  background-size: 1070px 1070px;
-  opacity: 0.05;
+  background-image: url("../img/bg-texture-rojo.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
   z-index: 0;
 }
 
@@ -2209,7 +2204,7 @@ main > section:last-of-type {
   height: 100%;
   overflow: visible;
   z-index: 0;
-  opacity: 0.6;
+  opacity: 0.9;
 }
 
 .whatsapp-cta-line--desktop {
@@ -2439,12 +2434,11 @@ main > section:last-of-type {
 }
 
 .faq-zigzag > .faq-item:nth-child(3n + 2) .faq-mark {
-  background: var(--color-accent-dark);
+  background: var(--color-accent);
 }
 
 .faq-zigzag > .faq-item:nth-child(3n + 3) .faq-mark {
-  background: var(--color-gold);
-  color: var(--color-ink);
+  background: var(--color-green);
 }
 
 .faq-item h3 {
@@ -2571,6 +2565,27 @@ main > section:last-of-type {
   content: "";
   display: table;
   clear: both;
+}
+
+/* Placeholder de foto institucional (ej.: Quiénes somos), hasta que
+   haya una imagen real para reemplazarlo. */
+.page-figure-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  aspect-ratio: 16 / 7;
+  margin: 0 0 var(--space-5);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-alt);
+  border: 1px dashed var(--color-border);
+  color: var(--color-ink-soft);
+}
+
+.page-figure-placeholder span {
+  font-size: 0.85rem;
+  font-style: italic;
 }
 
 /* ---------- Video embebido (tutoriales biblioteca) ---------- */
@@ -2710,8 +2725,8 @@ main > section:last-of-type {
    mismos píxeles, imposible que se desalineen. */
 .site-footer {
   position: relative;
-  background-color: var(--color-primary);
-  color: #d7e2f2;
+  background-color: var(--color-green);
+  color: #fff;
   margin-top: calc(-1 * var(--wave-h));
   padding-top: calc(var(--space-6) + 2.5rem + var(--wave-h));
   padding-bottom: var(--space-4);
@@ -2725,15 +2740,15 @@ main > section:last-of-type {
   mask-repeat: no-repeat, no-repeat;
 }
 
-/* Misma textura clara del hero, ver comentario ahí. */
+/* Mismo fondo oficial verde del hero, ver comentario ahí. */
 .site-footer::before {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: url("../img/bg-pattern-marks.png");
-  background-repeat: repeat;
-  background-size: 1070px 1070px;
-  opacity: 0.05;
+  background-image: url("../img/bg-texture-verde.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
   z-index: 0;
 }
 
@@ -2765,7 +2780,7 @@ main > section:last-of-type {
 }
 
 .footer-grid a {
-  color: #d7e2f2;
+  color: #fff;
   text-decoration: none;
 }
 
@@ -2792,7 +2807,7 @@ main > section:last-of-type {
   width: 1.1rem;
   height: 1.1rem;
   flex-shrink: 0;
-  color: #d7e2f2;
+  color: #fff;
 }
 
 .footer-social {
@@ -2934,35 +2949,11 @@ body.js-animate [data-animate].is-visible {
 }
 
 /* ---------- Breadcrumb / page hero simple ---------- */
+/* Sin franja ni textura propia: el título y el copete quedan sobre
+   el mismo fondo crema con pajaritos que el resto de la página, no
+   como un bloque aparte. */
 .page-hero {
-  position: relative;
-  overflow: hidden;
-  padding-block: var(--space-6) var(--space-5);
-  background: var(--color-bg-alt);
-  border-bottom: 1px solid var(--color-border);
-}
-
-/* Misma textura del hero/footer/cartel de WhatsApp (ver ahí), pero en
-   el tono tostado de bg-pattern-cream-alt.svg en vez de blanco —
-   sobre un fondo claro, el blanco no se nota. */
-.page-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: url("../img/bg-pattern-marks-cream.png");
-  background-repeat: repeat;
-  background-size: 1070px 1070px;
-  opacity: 0.3;
-  z-index: 0;
-}
-
-.page-hero .container {
-  position: relative;
-  z-index: 1;
-}
-
-.page-hero .eyebrow {
-  margin-bottom: var(--space-2);
+  padding-block: var(--space-6) 0;
 }
 
 .page-hero p {

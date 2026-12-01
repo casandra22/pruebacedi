@@ -1,4 +1,4 @@
-// Genera el header y el footer de las 11 páginas a partir de una única
+// Genera el header y el footer de las 12 páginas a partir de una única
 // fuente acá abajo (NAV), para no tener que editar el menú/footer a mano
 // en cada archivo. Sin dependencias externas, mismo criterio que
 // build-novedades.mjs. Ver .claude/NO_NEGOCIABLES.md.
@@ -20,6 +20,7 @@ const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const PAGES = [
   "index.html",
   "quienes-somos.html",
+  "nuestra-historia.html",
   "equipo.html",
   "distinciones.html",
   "novedades.html",
@@ -41,7 +42,8 @@ const NAV = [
     href: "quienes-somos.html",
     label: "Quiénes somos",
     submenu: [
-      { href: "quienes-somos.html", label: "Nuestra historia" },
+      { href: "quienes-somos.html", label: "Presentación" },
+      { href: "nuestra-historia.html", label: "Nuestra historia" },
       { href: "equipo.html", label: "Equipo CEDILIJ" },
       { href: "distinciones.html", label: "Distinciones" },
     ],

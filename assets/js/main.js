@@ -102,49 +102,6 @@
     window.addEventListener("scroll", updateHeaderOnScroll, { passive: true });
   }
 
-  // Carrusel del hero: avanza solo, sin flechas. Se pausa con
-  // hover/foco/touch (así quien lo esté mirando no pierde la foto),
-  // y no arranca si el usuario prefiere menos movimiento.
-  var carouselTrack = document.querySelector(".hero-carousel-track");
-  if (carouselTrack && !prefersReducedMotion) {
-    var slideCount = carouselTrack.children.length;
-    var AUTO_ADVANCE_MS = 4500;
-    var carouselTimer = null;
-
-    var goToNextSlide = function () {
-      var slideWidth = carouselTrack.clientWidth;
-      var atEnd = carouselTrack.scrollLeft + slideWidth >= carouselTrack.scrollWidth - 1;
-      carouselTrack.scrollTo({
-        left: atEnd ? 0 : carouselTrack.scrollLeft + slideWidth,
-        behavior: "smooth",
-      });
-    };
-
-    var startCarousel = function () {
-      if (carouselTimer || slideCount < 2) return;
-      carouselTimer = window.setInterval(goToNextSlide, AUTO_ADVANCE_MS);
-    };
-
-    var stopCarousel = function () {
-      window.clearInterval(carouselTimer);
-      carouselTimer = null;
-    };
-
-    startCarousel();
-    carouselTrack.addEventListener("mouseenter", stopCarousel);
-    carouselTrack.addEventListener("mouseleave", startCarousel);
-    carouselTrack.addEventListener("focusin", stopCarousel);
-    carouselTrack.addEventListener("focusout", startCarousel);
-    carouselTrack.addEventListener("touchstart", stopCarousel, { passive: true });
-    document.addEventListener("visibilitychange", function () {
-      if (document.hidden) {
-        stopCarousel();
-      } else {
-        startCarousel();
-      }
-    });
-  }
-
   var yearEl = document.querySelector("[data-year]");
   if (yearEl) {
     yearEl.textContent = new Date().getFullYear();
