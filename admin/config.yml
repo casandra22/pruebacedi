@@ -47,9 +47,11 @@ collections:
           - { label: Actividad, value: actividad }
           - { label: Noticia, value: noticia }
       - name: resumen
-        label: Resumen
+        label: Resumen (opcional)
         widget: text
-        hint: Una o dos oraciones. Es lo que se ve en la tarjeta del inicio.
+        required: false
+        hint: "Lo que se ve en la tarjeta del inicio: una o dos oraciones, máximo 140 caracteres. Si lo dejás vacío, la tarjeta muestra el comienzo del texto completo; completalo solo si ese comienzo no queda claro como presentación."
+        pattern: ['^[\s\S]{0,140}$', 'El resumen tiene que tener 140 caracteres o menos.']
       - name: cuerpo
         label: Texto completo
         widget: text

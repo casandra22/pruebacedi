@@ -165,13 +165,26 @@ function imgTag(rel, alt, indent) {
 
 // ---------- Novedades ----------
 
+// Sin resumen cargado, la tarjeta del inicio usa el comienzo del texto
+// completo. El CSS lo corta a 4 líneas; acá solo se evita meter el
+// texto entero en el HTML.
+function resumenDesdeCuerpo(cuerpo, max = 280) {
+  const plano = cuerpo
+    .split(/\r?\n/)
+    .map((l) => l.trim().replace(/^- /, ""))
+    .filter(Boolean)
+    .join(" ");
+  if (plano.length <= max) return plano;
+  return plano.slice(0, plano.lastIndexOf(" ", max)) + "…";
+}
+
 function buildNovedades() {
   const items = [];
   for (const e of readEntries("content/novedades")) {
     const titulo = str(e.titulo);
     const m = str(e.fecha).match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
-    if (!titulo || !m || !str(e.resumen) || !str(e.cuerpo)) {
-      console.warn(`Novedad "${titulo || e._slug}" salteada: faltan datos obligatorios (título, fecha completa, resumen o texto).`);
+    if (!titulo || !m || !str(e.cuerpo)) {
+      console.warn(`Novedad "${titulo || e._slug}" salteada: faltan datos obligatorios (título, fecha completa o texto).`);
       continue;
     }
     const [y, mo, d] = [+m[1], +m[2], +m[3]];
@@ -179,7 +192,7 @@ function buildNovedades() {
     items.push({
       slug: e._slug,
       titulo,
-      resumen: str(e.resumen),
+      resumen: str(e.resumen) || resumenDesdeCuerpo(str(e.cuerpo)),
       cuerpo: str(e.cuerpo),
       tipo,
       year: y,

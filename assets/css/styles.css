@@ -1390,6 +1390,18 @@ main > section:last-of-type {
   flex: 1;
 }
 
+/* En las tarjetas del inicio el resumen se corta a 4 líneas, para que
+   un resumen largo no deje una tarjeta mucho más alta que las otras
+   (el panel ya limita el resumen a 140 caracteres; esto cubre los que
+   se cargaron antes del límite). En Novedades se ve el texto entero. */
+.news-grid .news-card-body p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
+}
+
 .news-date {
   font-weight: 600;
   color: var(--color-accent-dark);
