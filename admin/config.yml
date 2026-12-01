@@ -6,6 +6,10 @@ backend:
   name: github
   repo: casandra22/pruebacedi
   branch: main
+  # Inicio de sesión con usuario y contraseña (sin cuenta de GitHub) y
+  # roles, vía Sveltia CMS Additions en Cloudflare Workers.
+  auth_type: additions
+  base_url: https://sveltia-cms-additions.canibose.workers.dev
 
 media_folder: /assets/img/subidas
 public_folder: /assets/img/subidas
