@@ -302,4 +302,30 @@
       });
     });
   }
+
+  // Flecha para volver arriba: aparece después de bajar un buen tramo.
+  // Al usarla, el foco pasa al contenido principal, para que quien navega
+  // con teclado no quede parado en un botón que se acaba de esconder.
+  var main = document.getElementById("contenido");
+  if (main) {
+    var toTop = document.createElement("button");
+    toTop.type = "button";
+    toTop.className = "to-top";
+    toTop.setAttribute("aria-label", "Volver al principio de la página");
+    toTop.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+    document.body.appendChild(toTop);
+
+    var updateToTop = function () {
+      toTop.classList.toggle("is-visible", window.scrollY > window.innerHeight * 1.2);
+    };
+    window.addEventListener("scroll", updateToTop, { passive: true });
+    updateToTop();
+
+    toTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+      if (!main.hasAttribute("tabindex")) main.setAttribute("tabindex", "-1");
+      main.focus({ preventScroll: true });
+    });
+  }
 })();

@@ -9,50 +9,14 @@
     "Teresa Sassarolli"
   ],
   "honoraries": [
-    {
-      "nombre": "María Elisa Bettolli",
-      "foto": "/assets/img/maria-elisa-bettolli.jpg",
-      "foto_alt": "Foto de homenaje a María Elisa Bettolli, apodada \"la Eli\""
-    },
-    {
-      "nombre": "Clara Budnik",
-      "foto": "",
-      "foto_alt": ""
-    },
-    {
-      "nombre": "Lilia Lardone",
-      "foto": "",
-      "foto_alt": ""
-    },
-    {
-      "nombre": "María Luisa Cresta de Leguizamón (1916-2008)",
-      "foto": "",
-      "foto_alt": ""
-    },
-    {
-      "nombre": "Laura Devetach",
-      "foto": "",
-      "foto_alt": ""
-    },
-    {
-      "nombre": "Silvia Motta",
-      "foto": "",
-      "foto_alt": ""
-    },
-    {
-      "nombre": "Syria Poletti (1917-1991)",
-      "foto": "",
-      "foto_alt": ""
-    },
-    {
-      "nombre": "Lucía Robledo",
-      "foto": "",
-      "foto_alt": ""
-    },
-    {
-      "nombre": "Istvansch",
-      "foto": "",
-      "foto_alt": ""
-    }
+    "María Elisa Bettolli",
+    "Clara Budnik",
+    "Lilia Lardone",
+    "María Luisa Cresta de Leguizamón (1916-2008)",
+    "Laura Devetach",
+    "Silvia Motta",
+    "Syria Poletti (1917-1991)",
+    "Lucía Robledo",
+    "Istvansch"
   ]
 }

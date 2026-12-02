@@ -7,6 +7,9 @@
 //   - Datos de contacto: contacto.html, el "¿Dónde y cuándo?" de
 //     biblioteca.html, las redes y los datos estructurados de index.html
 //     (el pie de página lo arma sync-partials.mjs con los mismos datos)
+//   - Páginas (content/paginas/): Presentación (quienes-somos.html),
+//     Nuestra historia, Distinciones, Publicaciones especiales y los pasos
+//     para asociarse de biblioteca.html
 // Solo reemplaza lo que está entre los marcadores <!-- ...:START --> y
 // <!-- ...:END --> de cada página. Sin dependencias externas.
 //
@@ -16,6 +19,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadContacto } from "./lib/contacto.mjs";
+import { mdToHtml, mdInline } from "./lib/markdown.mjs";
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 
@@ -125,12 +129,23 @@ function localAsset(value, label) {
     console.warn(`${label}: "${v}" es un link externo, no un archivo subido desde el panel — se ignora.`);
     return "";
   }
-  const rel = v.replace(/^\/+/, "");
-  if (!fs.existsSync(path.join(ROOT, rel))) {
-    console.warn(`${label}: no encontré el archivo ${rel} — se publica sin él.`);
+  // El panel puede guardar el nombre codificado ("ejemplo%20im%C3%A1genes.png"
+  // para "ejemplo imágenes.png"): se busca el archivo con el nombre real y en
+  // el HTML va codificado, que es como lo piden los navegadores.
+  const file = decodePath(v.replace(/^\/+/, ""));
+  if (!fs.existsSync(path.join(ROOT, file))) {
+    console.warn(`${label}: no encontré el archivo ${file} — se publica sin él.`);
     return "";
   }
-  return rel;
+  return encodeURI(file);
+}
+
+function decodePath(p) {
+  try {
+    return decodeURIComponent(p);
+  } catch {
+    return p;
+  }
 }
 
 function safeUrl(value, label) {
@@ -145,7 +160,7 @@ function safeUrl(value, label) {
 // Ancho y alto de una imagen (JPEG, PNG, GIF, WebP) leyendo su cabecera,
 // para poner width/height en el <img> y que la página no salte al cargar.
 function imageSize(rel) {
-  const b = fs.readFileSync(path.join(ROOT, rel));
+  const b = fs.readFileSync(path.join(ROOT, decodePath(rel)));
   if (b[0] === 0x89 && b.toString("ascii", 1, 4) === "PNG") return { w: b.readUInt32BE(16), h: b.readUInt32BE(20) };
   if (b.toString("ascii", 0, 3) === "GIF") return { w: b.readUInt16LE(6), h: b.readUInt16LE(8) };
   if (b.toString("ascii", 0, 4) === "RIFF" && b.toString("ascii", 8, 12) === "WEBP") {
@@ -171,10 +186,16 @@ function imageSize(rel) {
   return null;
 }
 
-function imgTag(rel, alt, indent) {
+// tamano: "mediano", "grande" u "original" (lo elegido en el botón "Imagen"
+// del panel); cualquier otro valor, o vacío, es el tamaño pequeño de siempre.
+const TAMANOS_IMAGEN = ["mediano", "grande", "original"];
+
+function imgTag(rel, alt, indent, tamano = "") {
   const size = imageSize(rel);
   const dims = size ? ` width="${size.w}" height="${size.h}"` : "";
-  return `${indent}<img class="about-figure" src="${rel}" alt="${escapeHtml(alt)}"${dims} loading="lazy">`;
+  const t = str(tamano).normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+  const cls = TAMANOS_IMAGEN.includes(t) ? ` about-figure--${t}` : "";
+  return `${indent}<img class="about-figure${cls}" src="${rel}" alt="${escapeHtml(alt)}"${dims} loading="lazy">`;
 }
 
 // ---------- Novedades ----------
@@ -349,16 +370,8 @@ function buildEquipo() {
   const hist = readJSON("content/fundadoras-honoraries.json");
   const fundadorasHtml = (hist.fundadoras || []).map(str).filter(Boolean)
     .map((n) => `              <li>${escapeHtml(n)}</li>`).join("\n");
-  const honorariesHtml = (hist.honoraries || [])
-    .filter((h) => str(h.nombre))
-    .map((h) => {
-      const foto = localAsset(h.foto, `Honorarie "${h.nombre}"`);
-      const nombre = escapeHtml(str(h.nombre));
-      return foto
-        ? `              <li><a class="post-image-link" href="${foto}" data-alt="${escapeHtml(str(h.foto_alt))}">${nombre}</a></li>`
-        : `              <li>${nombre}</li>`;
-    })
-    .join("\n");
+  const honorariesHtml = (hist.honoraries || []).map(str).filter(Boolean)
+    .map((n) => `              <li>${escapeHtml(n)}</li>`).join("\n");
 
   updateFile("equipo.html", [
     ["<!-- EQUIPO:ACTUAL:START -->", "<!-- EQUIPO:ACTUAL:END -->", actualParts.join("\n"), "        "],
@@ -672,12 +685,197 @@ function buildContacto() {
   console.log("Datos de contacto: aplicados en Contacto, Biblioteca e Inicio.");
 }
 
+// ---------- Páginas (textos y listas de content/paginas/) ----------
+
+function readPagina(name) {
+  return JSON.parse(fs.readFileSync(path.join(ROOT, "content", "paginas", `${name}.json`), "utf8"));
+}
+
+// Opciones comunes para los textos con formato: imágenes con el mismo
+// tratamiento que el resto del sitio y "whatsapp" como dirección de link
+// apunta al número de los Datos de contacto.
+function mdOptions(label, extra = {}) {
+  const contacto = loadContacto(ROOT);
+  return {
+    resolveHref: (href) =>
+      href.trim().toLowerCase() === "whatsapp" && contacto.whatsappDigits ? `https://wa.me/${contacto.whatsappDigits}` : href,
+    renderImage: (src, alt, indent, tamano) => {
+      const rel = localAsset(src, label);
+      return rel ? imgTag(rel, alt, indent, tamano) : "";
+    },
+    ...extra,
+  };
+}
+
+function copeteHtml(copete) {
+  return `        <p>${escapeHtml(str(copete))}</p>`;
+}
+
+const COPETE = ["<!-- PAGINA:COPETE:START -->", "<!-- PAGINA:COPETE:END -->"];
+
+// Secciones de texto (título opcional + texto con fotos), alternando el
+// fondo crema y el fondo .section-alt como el resto del sitio.
+function seccionesHtml(secciones, label) {
+  return (secciones || [])
+    .filter((s) => str(s.titulo) || str(s.texto))
+    .map((s, i) => {
+      const cls = i % 2 ? ' class="section-alt"' : "";
+      const head = str(s.titulo)
+        ? `        <div class="section-head">\n          <h2>${escapeHtml(str(s.titulo))}</h2>\n        </div>\n`
+        : "";
+      return `    <section${cls} data-animate>
+      <div class="container">
+${head}${mdToHtml(str(s.texto), mdOptions(label, { indent: "        " }))}
+      </div>
+    </section>`;
+    })
+    .join("\n\n");
+}
+
+function buildPresentacion() {
+  const p = readPagina("presentacion");
+  updateFile("quienes-somos.html", [
+    [...COPETE, copeteHtml(p.copete), "        "],
+    ["<!-- PRESENTACION:SECCIONES:START -->", "<!-- PRESENTACION:SECCIONES:END -->", seccionesHtml(p.secciones, "Presentación"), "    "],
+  ]);
+}
+
+function buildHistoria() {
+  const p = readPagina("nuestra-historia");
+  updateFile("nuestra-historia.html", [
+    [...COPETE, copeteHtml(p.copete), "        "],
+    ["<!-- HISTORIA:SECCIONES:START -->", "<!-- HISTORIA:SECCIONES:END -->", seccionesHtml(p.secciones, "Nuestra historia"), "    "],
+  ]);
+}
+
+// Ítem de lista con nombre en negrita y descripción (Distinciones y
+// Publicaciones especiales), opcionalmente con fotos.
+function infoItem(item, label, fotosHtml = "") {
+  const desc = str(item.descripcion);
+  const span = desc ? `\n              <span>${mdInline(desc, mdOptions(label))}</span>` : "";
+  return `          <li data-animate>
+            <div>
+              <strong>${escapeHtml(str(item.nombre))}</strong>${span}
+            </div>${fotosHtml}
+          </li>`;
+}
+
+function buildDistinciones() {
+  const p = readPagina("distinciones");
+  const thumb = (f, indent, label) => {
+    const rel = localAsset(f.foto, label);
+    if (!rel) return "";
+    const size = imageSize(rel);
+    // Las fotos muy apaisadas (más de 3 veces más anchas que altas) van en
+    // el formato ancho, para que no queden diminutas.
+    const wide = size && size.w / size.h > 3 ? " distincion-thumb--wide" : "";
+    const dims = size ? ` width="${size.w}" height="${size.h}"` : "";
+    return `${indent}<img class="distincion-thumb${wide}" src="${rel}" alt="${escapeHtml(str(f.alt))}"${dims} loading="lazy">`;
+  };
+  const lista = (items) =>
+    (items || [])
+      .filter((d) => str(d.nombre))
+      .map((d) => {
+        const label = `Distinción "${str(d.nombre)}"`;
+        const fotos = (d.fotos || []).filter((f) => str(f.foto));
+        let fotosHtml = "";
+        if (fotos.length === 1) {
+          fotosHtml = `\n${thumb(fotos[0], "            ", label)}`;
+        } else if (fotos.length > 1) {
+          fotosHtml = `\n            <div class="distincion-thumb-row">\n${fotos.map((f) => thumb(f, "              ", label)).filter(Boolean).join("\n")}\n            </div>`;
+        }
+        return infoItem(d, label, fotosHtml.trim() ? fotosHtml : "");
+      })
+      .join("\n");
+  updateFile("distinciones.html", [
+    [...COPETE, copeteHtml(p.copete), "        "],
+    ["<!-- DISTINCIONES:NACIONALES:START -->", "<!-- DISTINCIONES:NACIONALES:END -->", lista(p.nacionales), "          "],
+    ["<!-- DISTINCIONES:INTERNACIONALES:START -->", "<!-- DISTINCIONES:INTERNACIONALES:END -->", lista(p.internacionales), "          "],
+  ]);
+}
+
+function buildPublicaciones() {
+  const p = readPagina("publicaciones-especiales");
+  const listas = {
+    "EDICIONES-ESPECIALES": p.ediciones_especiales,
+    "DOCUMENTOS-EVENTOS": p.documentos_eventos,
+    "PROYECTOS-1": p.proyectos_1,
+    "PROYECTOS-2": p.proyectos_2,
+    "TALLERES-NINOS": p.talleres_ninos,
+    "TALLERES-ADULTOS": p.talleres_adultos,
+  };
+  const reemplazos = [[...COPETE, copeteHtml(p.copete), "        "]];
+  for (const [name, items] of Object.entries(listas)) {
+    const html = (items || [])
+      .filter((it) => str(it.nombre))
+      .map((it) => infoItem(it, `Publicación "${str(it.nombre)}"`))
+      .join("\n");
+    reemplazos.push([`<!-- PUBLICACIONES:${name}:START -->`, `<!-- PUBLICACIONES:${name}:END -->`, html, "          "]);
+  }
+  updateFile("publicaciones-especiales.html", reemplazos);
+}
+
+const FAQ_ICONOS = {
+  documento: `            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M6 8a1 1 0 0 1 1-1h6l4 4v9.5a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1z" opacity="0.4"/>
+              <path d="M9 4h6l4 4v12a1 1 0 0 1-1 1H10a1 1 0 0 1-1-1z"/>
+              <path d="M15 4v4h4"/>
+              <line x1="11.5" y1="12.5" x2="17" y2="12.5"/>
+              <line x1="11.5" y1="15.5" x2="17" y2="15.5"/>
+              <line x1="11.5" y1="18.5" x2="15" y2="18.5"/>
+            </svg>`,
+  pago: `            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <rect x="2.5" y="6" width="19" height="13" rx="2"/>
+              <path d="M2.5 10h19"/>
+              <rect x="15.5" y="11" width="6" height="4.5" rx="1"/>
+              <circle cx="18" cy="13.25" r="0.6" fill="currentColor" stroke="none"/>
+            </svg>`,
+};
+
+// Los pasos son fijos (en el panel solo se edita el texto), así que cada
+// dibujo decorativo va siempre con el mismo paso.
+const ICONO_POR_PASO = {
+  "¿Qué documentación presento?": "documento",
+  "¿Cómo pago?": "pago",
+};
+
+function buildPasosAsociarse() {
+  const p = readPagina("pasos-asociarse");
+  // El paso 1 ("¿Dónde y cuándo?") queda fijo en la página y se arma con
+  // los Datos de contacto; estos siguen desde el 2.
+  const html = (p.pasos || [])
+    .filter((paso) => str(paso.titulo))
+    .map((paso, i) => {
+      const icono = FAQ_ICONOS[ICONO_POR_PASO[str(paso.titulo)]];
+      const texto = mdToHtml(str(paso.texto), mdOptions(`Paso "${str(paso.titulo)}"`, { indent: "              ", listClass: "info-sublist" }));
+      return `          <li class="faq-item${icono ? " faq-item--icon" : ""}" data-animate>
+            <span class="faq-mark" aria-hidden="true">${i + 2}</span>
+            <div class="faq-body">
+              <h3>${escapeHtml(str(paso.titulo))}</h3>
+${texto}
+            </div>${icono ? `\n${icono}` : ""}
+          </li>`;
+    })
+    .join("\n");
+  updateFile("biblioteca.html", [["<!-- ASOCIARSE:PASOS:START -->", "<!-- ASOCIARSE:PASOS:END -->", html, "          "]]);
+}
+
+function buildPaginas() {
+  buildPresentacion();
+  buildHistoria();
+  buildDistinciones();
+  buildPublicaciones();
+  buildPasosAsociarse();
+  console.log("Páginas: Presentación, Nuestra historia, Distinciones, Publicaciones especiales y pasos para asociarse.");
+}
+
 try {
   buildNovedades();
   buildEquipo();
   buildArticulos();
   buildServicios();
   buildContacto();
+  buildPaginas();
 } catch (err) {
   console.error(err.message);
   process.exit(1);

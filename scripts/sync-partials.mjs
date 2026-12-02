@@ -53,7 +53,7 @@ const NAV = [
     href: "quienes-somos.html",
     label: "Quiénes somos",
     submenu: [
-      { href: "quienes-somos.html", label: "Presentación" },
+      { href: "quienes-somos.html", label: "Nos presentamos" },
       { href: "nuestra-historia.html", label: "Nuestra historia" },
       { href: "equipo.html", label: "Equipo CEDILIJ" },
       { href: "distinciones.html", label: "Distinciones" },

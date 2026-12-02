@@ -8,6 +8,11 @@
   <link rel="icon" type="image/png" href="../assets/img/logo-cedilij-favicon.png">
 </head>
 <body>
+  <!-- Inicio manual: el botón "Imagen" propio tiene que registrarse antes
+       de que el panel lea la configuración. -->
+  <script>window.CMS_MANUAL_INIT = true;</script>
   <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+  <script src="editor-imagen.js"></script>
+  <script>CMS.init();</script>
 </body>
 </html>

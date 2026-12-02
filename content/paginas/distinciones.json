@@ -1,0 +1,106 @@
+{
+  "copete": "Los reconocimientos nacionales e internacionales que recibieron CEDILIJ y quienes integran su equipo.",
+  "nacionales": [
+    {
+      "nombre": "Pregonero — 1990 (Rubro Institución)",
+      "descripcion": "Reconocimiento a la labor en la difusión del libro infantil y juvenil, otorgado por Ed. Colihue. Estatuilla de El Pajarito Remendado, construida por E. Nazaria.",
+      "fotos": [
+        {
+          "foto": "/assets/img/distincion-pregonero-1990.jpg",
+          "alt": "Tapa de la revista Pregonero, 1990"
+        },
+        {
+          "foto": "/assets/img/distincion-pregonero-1990-pajarito.jpg",
+          "alt": "Estatuilla de El Pajarito Remendado, construida por E. Nazaria"
+        }
+      ]
+    },
+    {
+      "nombre": "Lista de Honor ALIJA — 1993",
+      "descripcion": "Distinción especial a CEDILIJ y la revista Piedra Libre. Otorgada por ALIJA (Asociación de Literatura Infantil y Juvenil de la Argentina), sección nacional del IBBY.",
+      "fotos": [
+        {
+          "foto": "/assets/img/distincion-alija-1993.jpg",
+          "alt": "Certificado de la Lista de Honor ALIJA, 1993"
+        }
+      ]
+    },
+    {
+      "nombre": "Fondo Estímulo para la Actividad Editorial Cordobesa",
+      "descripcion": "Otorgado por la Municipalidad de Córdoba. Recibido por CEDILIJ en varias oportunidades: 1993 (revista Piedra Libre n.º 11, tema Criterios de Selección de LIJ), 1994 (el libro _Lagartijas sobre piso azul_, de Teresa Sassaroli y Mariano Medina), 1995 (el libro _Canciones, piezas y bases para la improvisación melódica y rítmica_, de Eduardo Allende), 1996 (los libros _Poesía & Infancia_ y _Bajo la piel del papel — Aportes a la Animación a la Lectura en los adolescentes_, de Lilia Lardone y Susana Gómez respectivamente) y 1997 (el libro _1492_, de Jorge Cuello).",
+      "fotos": [
+        {
+          "foto": "/assets/img/distincion-fondo-estimulo.jpg",
+          "alt": "Tapas de las publicaciones premiadas por el Fondo Estímulo para la Actividad Editorial Cordobesa"
+        }
+      ]
+    },
+    {
+      "nombre": "Mención Especial Alberto Burnichon — 1997",
+      "descripcion": "Al Mejor Libro editado en Córdoba, por _1492_ de Jorge Cuello.",
+      "fotos": [
+        {
+          "foto": "/assets/img/distincion-burnichon-1997.jpg",
+          "alt": "Tapa del libro 1492, de Jorge Cuello"
+        }
+      ]
+    },
+    {
+      "nombre": "Jerónimo Luis de Cabrera — 2000",
+      "descripcion": "Máximo honor de reconocimiento que otorga la Municipalidad de Córdoba a una institución por sus acciones de proyección social.",
+      "fotos": [
+        {
+          "foto": "/assets/img/distincion-cabrera-2000.jpg",
+          "alt": "Estatuilla del premio Jerónimo Luis de Cabrera"
+        }
+      ]
+    },
+    {
+      "nombre": "Distinción CEMUCAL — 2003",
+      "descripcion": "Reconocimiento a la incidencia en la comunidad de la labor institucional. Otorgado por el Centro para la Mujer y Calidad de Vida (CEMUCAL).",
+      "fotos": []
+    },
+    {
+      "nombre": "Premio Vivalectura — 2008 (Categoría Sociedad)",
+      "descripcion": "Concurso Nacional de Experiencias de Promoción de la Lectura, por el proyecto El Puesto de Los Libros en la Feria Franca, con el lema \"Entre frutas y verduras, un espacio de lectura\". Otorgado por la Fundación Santillana, la Organización de Estados Iberoamericanos para la Educación, la Ciencia y la Cultura (OEI) y el Ministerio de Educación, Ciencia y Tecnología de Argentina.",
+      "fotos": [
+        {
+          "foto": "/assets/img/distincion-vivalectura-2008.jpg",
+          "alt": "Trofeo del Premio Vivalectura 2008"
+        }
+      ]
+    },
+    {
+      "nombre": "Premio Pregonero (Rubro Especialista)",
+      "descripcion": "Otorgado por la Fundación El Libro a miembros de CEDILIJ durante su gestión como presidentas de la institución: a Cecilia Bettolli en 1996 y a Susana Allori en 2008.",
+      "fotos": [
+        {
+          "foto": "/assets/img/distincion-pregonero-especialista.jpg",
+          "alt": "Juguetes del Puesto de los Libros entregados como Premio Pregonero, Rubro Especialista"
+        }
+      ]
+    }
+  ],
+  "internacionales": [
+    {
+      "nombre": "IBBY-Asahi Reading Promotion Award — 2002",
+      "descripcion": "Por el Programa de Promoción de la Lectura \"Por el Derecho a Leer\". Otorgado por IBBY (International Board on Books for Young People) y Asahi. Está considerado el mayor galardón internacional para las instituciones promotoras de la literatura infantil y juvenil.",
+      "fotos": [
+        {
+          "foto": "/assets/img/distincion-ibby-asahi-2002.jpg",
+          "alt": "Diploma del IBBY-Asahi Reading Promotion Award, 2002"
+        }
+      ]
+    },
+    {
+      "nombre": "Premio Hans Christian Andersen — 2012",
+      "descripcion": "A María Teresa Andruetto, escritora y miembro fundadora de CEDILIJ. Otorgado por IBBY, es considerado el máximo galardón mundial que se concede a autores del campo de la LIJ. El jurado especializado fundamentó la elección en \"su maestría en la escritura de obras importantes y originales que están fuertemente centradas en la estética. Sus libros se refieren a una gran variedad de temas, como la migración, los mundos interiores, la injusticia, el amor, la pobreza, la violencia o los asuntos políticos.\" Video de la celebración: [vimeo.com/61092532](https://vimeo.com/61092532).",
+      "fotos": [
+        {
+          "foto": "/assets/img/distincion-andersen-medalla.jpg",
+          "alt": "Medalla del Premio Hans Christian Andersen, anverso y reverso"
+        }
+      ]
+    }
+  ]
+}

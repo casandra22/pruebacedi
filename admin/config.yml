@@ -207,7 +207,7 @@ collections:
           - name: nombre
             label: Nombre del grupo
             widget: string
-            hint: 'Por ejemplo: "Comisión ejecutiva" o "Miembros titulares".'
+            hint: 'Por ejemplo: "Comisión directiva" o "Miembros titulares".'
           - name: integrantes
             label: Integrantes
             label_singular: integrante
@@ -230,23 +230,6 @@ collections:
             label: Miembros honoraries
             label_singular: honorarie
             widget: list
-            summary: "{{nombre}}"
-            fields:
-              - name: nombre
-                label: Nombre
-                widget: string
-              - name: foto
-                label: Foto de homenaje (opcional)
-                widget: image
-                required: false
-                media_folder: /assets/img/equipo
-                public_folder: /assets/img/equipo
-              - name: foto_alt
-                label: Descripción de la foto
-                widget: string
-                required: false
-                hint: Máximo 150 caracteres.
-                pattern: ['^.{0,150}$', 'Tiene que tener 150 caracteres o menos.']
 
   - name: articulos
     label: Artículos académicos
@@ -295,6 +278,291 @@ collections:
         hint: Si subís el PDF, el sitio lo usa en lugar del link.
         media_folder: /assets/docs/articulos
         public_folder: /assets/docs/articulos
+
+  - name: quienes-somos
+    label: Textos Quiénes somos
+    description: Los textos de las páginas Nos presentamos y Nuestra historia.
+    files:
+      - name: presentacion
+        label: Nos presentamos
+        file: content/paginas/presentacion.json
+        fields:
+          - name: copete
+            label: Copete
+            widget: text
+            hint: El texto corto que va debajo del título de la página.
+          - name: secciones
+            label: Secciones
+            label_singular: sección
+            widget: list
+            summary: "{{titulo}}"
+            hint: Cada sección tiene su título y su texto. Se pueden agregar, sacar o arrastrar para cambiar el orden.
+            fields:
+              - name: titulo
+                label: Título de la sección (opcional)
+                widget: string
+                required: false
+                hint: Si lo dejás vacío, la sección va sin título.
+              - name: texto
+                label: Texto
+                widget: richtext
+                modes: [rich_text]
+                buttons: [bold, italic, link, bulleted-list, numbered-list]
+                editor_components: [imagen]
+                hint: Con el botón Imagen (en el menú + o en la barra) podés intercalar fotos entre los párrafos y elegir su tamaño.
+
+      - name: nuestra-historia
+        label: Nuestra historia
+        file: content/paginas/nuestra-historia.json
+        fields:
+          - name: copete
+            label: Copete
+            widget: text
+            hint: El texto corto que va debajo del título de la página.
+          - name: secciones
+            label: Secciones
+            label_singular: sección
+            widget: list
+            summary: "{{titulo}}"
+            hint: Cada sección tiene su título y su texto. Se pueden agregar, sacar o arrastrar para cambiar el orden.
+            fields:
+              - name: titulo
+                label: Título de la sección
+                widget: string
+              - name: texto
+                label: Texto
+                widget: richtext
+                modes: [rich_text]
+                buttons: [bold, italic, link, bulleted-list, numbered-list]
+                editor_components: [imagen]
+                hint: Con el botón Imagen (en el menú + o en la barra) podés intercalar fotos entre los párrafos y elegir su tamaño.
+
+  - name: distinciones
+    label: Distinciones
+    files:
+      - name: distinciones
+        label: Distinciones
+        file: content/paginas/distinciones.json
+        fields:
+          - name: copete
+            label: Copete
+            widget: text
+            hint: El texto corto que va debajo del título de la página.
+          - name: nacionales
+            label: Distinciones nacionales
+            label_singular: distinción
+            widget: list
+            summary: "{{nombre}}"
+            fields:
+              - name: nombre
+                label: Nombre (va en negrita)
+                widget: string
+                hint: 'Por ejemplo: "Premio Vivalectura — 2008 (Categoría Sociedad)".'
+              - name: descripcion
+                label: Descripción
+                widget: richtext
+                required: false
+                multiline: false
+                modes: [rich_text]
+                buttons: [bold, italic, link]
+                editor_components: []
+              - name: fotos
+                label: Fotos (opcional, hasta 2)
+                label_singular: foto
+                widget: list
+                required: false
+                max: 2
+                fields:
+                  - name: foto
+                    label: Foto
+                    widget: image
+                    media_folder: /assets/img/distinciones
+                    public_folder: /assets/img/distinciones
+                  - name: alt
+                    label: Descripción de la foto
+                    widget: string
+                    hint: "Para quienes no pueden ver la imagen: contá qué se ve en ella. Máximo 150 caracteres."
+                    pattern: ['^.{0,150}$', 'Tiene que tener 150 caracteres o menos.']
+          - name: internacionales
+            label: Distinciones internacionales
+            label_singular: distinción
+            widget: list
+            summary: "{{nombre}}"
+            fields:
+              - name: nombre
+                label: Nombre (va en negrita)
+                widget: string
+                hint: 'Por ejemplo: "Premio Vivalectura — 2008 (Categoría Sociedad)".'
+              - name: descripcion
+                label: Descripción
+                widget: richtext
+                required: false
+                multiline: false
+                modes: [rich_text]
+                buttons: [bold, italic, link]
+                editor_components: []
+              - name: fotos
+                label: Fotos (opcional, hasta 2)
+                label_singular: foto
+                widget: list
+                required: false
+                max: 2
+                fields:
+                  - name: foto
+                    label: Foto
+                    widget: image
+                    media_folder: /assets/img/distinciones
+                    public_folder: /assets/img/distinciones
+                  - name: alt
+                    label: Descripción de la foto
+                    widget: string
+                    hint: "Para quienes no pueden ver la imagen: contá qué se ve en ella. Máximo 150 caracteres."
+                    pattern: ['^.{0,150}$', 'Tiene que tener 150 caracteres o menos.']
+
+  - name: publicaciones-especiales
+    label: Publicaciones especiales
+    files:
+      - name: publicaciones-especiales
+        label: Publicaciones especiales
+        file: content/paginas/publicaciones-especiales.json
+        fields:
+          - name: copete
+            label: Copete
+            widget: text
+            hint: El texto corto que va debajo del título de la página.
+          - name: ediciones_especiales
+            label: Ediciones especiales
+            label_singular: publicación
+            widget: list
+            summary: "{{nombre}}"
+            fields:
+              - name: nombre
+                label: Nombre (va en negrita)
+                widget: string
+              - name: descripcion
+                label: Descripción
+                widget: richtext
+                required: false
+                multiline: false
+                modes: [rich_text]
+                buttons: [bold, italic, link]
+                editor_components: []
+          - name: documentos_eventos
+            label: Documentos de eventos y congresos
+            label_singular: publicación
+            widget: list
+            summary: "{{nombre}}"
+            fields:
+              - name: nombre
+                label: Nombre (va en negrita)
+                widget: string
+              - name: descripcion
+                label: Descripción
+                widget: richtext
+                required: false
+                multiline: false
+                modes: [rich_text]
+                buttons: [bold, italic, link]
+                editor_components: []
+          - name: proyectos_1
+            label: Publicaciones de proyectos (primer grupo)
+            label_singular: publicación
+            widget: list
+            summary: "{{nombre}}"
+            hint: 'La lista que va debajo de la imagen de "Biblioteca A los Cuatro Vientos".'
+            fields:
+              - name: nombre
+                label: Nombre (va en negrita)
+                widget: string
+              - name: descripcion
+                label: Descripción
+                widget: richtext
+                required: false
+                multiline: false
+                modes: [rich_text]
+                buttons: [bold, italic, link]
+                editor_components: []
+          - name: proyectos_2
+            label: Publicaciones de proyectos (segundo grupo)
+            label_singular: publicación
+            widget: list
+            summary: "{{nombre}}"
+            hint: 'La lista que va debajo de la imagen de "CALYMI".'
+            fields:
+              - name: nombre
+                label: Nombre (va en negrita)
+                widget: string
+              - name: descripcion
+                label: Descripción
+                widget: richtext
+                required: false
+                multiline: false
+                modes: [rich_text]
+                buttons: [bold, italic, link]
+                editor_components: []
+          - name: talleres_ninos
+            label: Talleres de escritura — De talleres y concursos para niños y adolescentes
+            label_singular: publicación
+            widget: list
+            summary: "{{nombre}}"
+            fields:
+              - name: nombre
+                label: Nombre (va en negrita)
+                widget: string
+              - name: descripcion
+                label: Descripción
+                widget: richtext
+                required: false
+                multiline: false
+                modes: [rich_text]
+                buttons: [bold, italic, link]
+                editor_components: []
+          - name: talleres_adultos
+            label: Talleres de escritura — De talleres para adultos
+            label_singular: publicación
+            widget: list
+            summary: "{{nombre}}"
+            fields:
+              - name: nombre
+                label: Nombre (va en negrita)
+                widget: string
+              - name: descripcion
+                label: Descripción
+                widget: richtext
+                required: false
+                multiline: false
+                modes: [rich_text]
+                buttons: [bold, italic, link]
+                editor_components: []
+
+  - name: pasos-asociarse
+    label: Pasos para asociarse
+    files:
+      - name: pasos-asociarse
+        label: Pasos para asociarse (Biblioteca)
+        file: content/paginas/pasos-asociarse.json
+        fields:
+          - name: pasos
+            label: Pasos
+            label_singular: paso
+            widget: list
+            summary: "{{titulo}}"
+            allow_add: false
+            allow_remove: false
+            allow_reorder: false
+            hint: 'Solo se edita el texto de cada paso. El primer paso de la página, "¿Dónde y cuándo?", se arma solo con los Datos de contacto.'
+            fields:
+              - name: titulo
+                label: Título
+                widget: string
+                readonly: true
+              - name: texto
+                label: Texto
+                widget: richtext
+                modes: [rich_text]
+                buttons: [bold, italic, link, bulleted-list, numbered-list]
+                editor_components: []
+                hint: 'Para un link al WhatsApp de CEDILIJ, usá el botón de link y poné como dirección la palabra whatsapp: siempre va a apuntar al número de los Datos de contacto.'
 
   - name: contacto
     label: Datos de contacto

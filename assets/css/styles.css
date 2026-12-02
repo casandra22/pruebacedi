@@ -242,6 +242,62 @@ p {
   top: var(--space-3);
 }
 
+/* El contenido principal recibe el foco (por el salto o la flecha de
+   volver arriba) sin dibujar un recuadro alrededor de toda la página. */
+#contenido:focus {
+  outline: none;
+}
+
+/* ---------- Flecha para volver arriba (la crea main.js) ---------- */
+.to-top {
+  position: fixed;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  z-index: 900;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #fff;
+  box-shadow: 3px 3px 0 var(--color-shadow-card);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(0.5rem);
+  transition: opacity var(--transition), transform var(--transition), visibility var(--transition), background var(--transition);
+}
+
+.to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.to-top:hover {
+  background: var(--color-primary-dark);
+}
+
+.to-top:focus-visible {
+  outline: 3px solid var(--color-primary-dark);
+  outline-offset: 3px;
+}
+
+.to-top svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+@media (max-width: 36rem) {
+  .to-top {
+    right: var(--space-3);
+    bottom: var(--space-3);
+  }
+}
+
 /* ---------- Layout utilitario ---------- */
 .container {
   width: 100%;
@@ -278,7 +334,21 @@ main > section:last-of-type {
   max-width: 28rem;
   height: auto;
   margin: 0 0 var(--space-5);
-  border-radius: var(--radius-sm);
+}
+
+/* Tamaños que se eligen con el botón "Imagen" del panel (pequeño es el
+   de arriba). "Original" no agranda la foto más allá de su tamaño real. */
+.about-figure--mediano {
+  max-width: 44rem;
+}
+
+.about-figure--grande {
+  max-width: none;
+}
+
+.about-figure--original {
+  width: auto;
+  max-width: 100%;
 }
 
 /* Títulos de página y de sección en rojo, con un guioncito debajo
@@ -372,6 +442,14 @@ main > section:last-of-type {
 
 .nav-menu .nav-catalog-btn:hover,
 .nav-menu .nav-catalog-btn:focus-visible {
+  background: var(--color-accent-dark);
+  color: #fff;
+}
+
+/* En la página de Contacto el botón es el link de la página actual: sin
+   esto le ganaba la regla general (texto azul sobre el rojo). Rojo más
+   oscuro para marcar que estás ahí, con el texto blanco de siempre. */
+.nav-menu .nav-catalog-btn[aria-current="page"] {
   background: var(--color-accent-dark);
   color: #fff;
 }
@@ -1654,7 +1732,6 @@ main > section:last-of-type {
   width: auto;
   height: auto;
   margin: 0 auto;
-  border-radius: calc(var(--radius-sm) - 2px);
 }
 
 .lightbox-close {
@@ -2338,6 +2415,11 @@ main > section:last-of-type {
   margin: 0;
 }
 
+/* Dos párrafos seguidos dentro de un paso, separados por un renglón. */
+.faq-item p + p {
+  margin-top: 1em;
+}
+
 .faq-icon {
   flex-shrink: 0;
   align-self: center;
@@ -2367,7 +2449,6 @@ main > section:last-of-type {
   max-height: 200px;
   width: auto;
   height: auto;
-  border-radius: 0.3rem;
 }
 
 .distincion-thumb--wide {
@@ -2404,7 +2485,6 @@ main > section:last-of-type {
   width: 100%;
   aspect-ratio: 3 / 4;
   object-fit: cover;
-  border-radius: 0.3rem;
   box-shadow: 4px 4px 0 var(--color-shadow-card);
   transition: transform var(--transition), box-shadow var(--transition);
 }
@@ -2454,27 +2534,6 @@ main > section:last-of-type {
   content: "";
   display: table;
   clear: both;
-}
-
-/* Placeholder de foto institucional (ej.: Quiénes somos), hasta que
-   haya una imagen real para reemplazarlo. */
-.page-figure-placeholder {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  aspect-ratio: 16 / 7;
-  margin: 0 0 var(--space-5);
-  border-radius: var(--radius-sm);
-  background: var(--color-bg-alt);
-  border: 1px dashed var(--color-border);
-  color: var(--color-ink-soft);
-}
-
-.page-figure-placeholder span {
-  font-size: 0.85rem;
-  font-style: italic;
 }
 
 /* ---------- Video embebido (tutoriales biblioteca) ---------- */
@@ -2843,6 +2902,12 @@ body.js-animate [data-animate].is-visible {
    como un bloque aparte. */
 .page-hero {
   padding-block: var(--space-6) 0;
+}
+
+/* La primera sección arranca más cerca del copete: el espacio normal
+   entre secciones (--space-6) quedaba demasiado grande acá. */
+.page-hero + section {
+  padding-top: var(--space-4);
 }
 
 .page-hero p {
