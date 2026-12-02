@@ -5,17 +5,28 @@
 //
 // Uso: node scripts/sync-partials.mjs
 //
-// Importante: el header y el footer de las 11 páginas dejan de ser la
-// fuente de verdad. Para cambiar el menú o el footer, se edita este
-// archivo (NAV / FOOTER_ADDRESS / etc.) y se corre este script — nunca
-// a mano en index.html, biblioteca.html, etc., porque el próximo
-// "node scripts/sync-partials.mjs" pisaría ese cambio.
+// Importante: el header y el footer de las páginas dejan de ser la
+// fuente de verdad. El menú se edita acá (NAV); dirección, horarios,
+// WhatsApp, mail y redes del footer vienen de la ficha "Datos de
+// contacto" del panel (content/contacto.json). Nunca editar el header o
+// el footer a mano en index.html, biblioteca.html, etc., porque el
+// próximo "node scripts/sync-partials.mjs" pisaría ese cambio.
 
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { loadContacto } from "./lib/contacto.mjs";
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const CONTACTO = loadContacto(ROOT);
+
+function escapeHtml(s) {
+  return String(s ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
 
 const PAGES = [
   "index.html",
@@ -165,6 +176,38 @@ function renderFooterNav(currentBasename) {
 }
 
 function renderFooter(pageFile) {
+  const c = CONTACTO;
+  const horariosHtml = c.horarios
+    .map((h) => [h.dias, h.horas].filter(Boolean).map(escapeHtml).join("<br>"))
+    .join("<br>");
+  const whatsappHtml = c.whatsapp
+    ? `
+            <li class="footer-contact-whatsapp">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <a href="https://wa.me/${c.whatsappDigits}" target="_blank" rel="noopener noreferrer">${escapeHtml(c.whatsapp)}<span class="visually-hidden"> por WhatsApp (se abre en una pestaña nueva)</span></a>
+            </li>`
+    : "";
+  const emailHtml = c.email
+    ? `
+            <li><a href="mailto:${escapeHtml(c.email)}">${escapeHtml(c.email)}</a></li>`
+    : "";
+  const instagramHtml = c.instagram
+    ? `
+              <a href="${escapeHtml(c.instagram)}" target="_blank" rel="noopener noreferrer" aria-label="Instagram (se abre en una pestaña nueva)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg>
+              </a>`
+    : "";
+  const facebookHtml = c.facebook
+    ? `
+              <a href="${escapeHtml(c.facebook)}" target="_blank" rel="noopener noreferrer" aria-label="Facebook (se abre en una pestaña nueva)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M14 8h-1.5A2.5 2.5 0 0 0 10 10.5V12M8 12h5M11 12v6"/></svg>
+              </a>`
+    : "";
+  const mapaLinkHtml = c.mapa_link
+    ? `
+          <a class="footer-map-link" href="${escapeHtml(c.mapa_link)}" target="_blank" rel="noopener noreferrer">Ver mapa más grande<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>`
+    : "";
+
   return `<footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
@@ -181,29 +224,17 @@ ${renderFooterNav(pageFile)}
         </div>
         <div>
           <h3>Dirección</h3>
-          <p>Pasaje Revol 56, B.º Güemes, Córdoba</p>
+          <p>${escapeHtml(c.direccion)}</p>
           <div class="footer-map">
-            <iframe class="footer-map-embed" src="https://maps.google.com/maps?q=Cedilij,+Pasaje+Revol+56,+C%C3%B3rdoba&z=17&output=embed" title="Mapa: CEDILIJ, Pasaje Revol 56, Barrio Güemes, Córdoba" loading="lazy"></iframe>
-          </div>
-          <a class="footer-map-link" href="https://maps.app.goo.gl/PSmqAt9gFaP3ftS48" target="_blank" rel="noopener noreferrer">Ver mapa más grande<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>
+            <iframe class="footer-map-embed" src="${escapeHtml(c.mapaEmbed)}" title="Mapa: CEDILIJ, ${escapeHtml(c.direccion)}" loading="lazy"></iframe>
+          </div>${mapaLinkHtml}
         </div>
         <div>
           <h3>Horarios</h3>
-          <p>Martes y jueves<br>9:30 a 12:30 h y 14:30 a 17:30 h<br>Sábados (cada 15 días)<br>16:30 a 19:30 h</p>
+          <p>${horariosHtml}</p>
           <h3>Contacto</h3>
-          <ul>
-            <li class="footer-contact-whatsapp">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-              <a href="https://wa.me/5493518175972" target="_blank" rel="noopener noreferrer">+54 9 351 817-5972<span class="visually-hidden"> por WhatsApp (se abre en una pestaña nueva)</span></a>
-            </li>
-            <li><a href="mailto:cedilijargentina@gmail.com">cedilijargentina@gmail.com</a></li>
-            <li class="footer-social">
-              <a href="https://www.instagram.com/cedilij/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (se abre en una pestaña nueva)">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg>
-              </a>
-              <a href="https://www.facebook.com/cedilij/" target="_blank" rel="noopener noreferrer" aria-label="Facebook (se abre en una pestaña nueva)">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M14 8h-1.5A2.5 2.5 0 0 0 10 10.5V12M8 12h5M11 12v6"/></svg>
-              </a>
+          <ul>${whatsappHtml}${emailHtml}
+            <li class="footer-social">${instagramHtml}${facebookHtml}
             </li>
           </ul>
         </div>

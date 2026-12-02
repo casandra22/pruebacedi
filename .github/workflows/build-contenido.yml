@@ -8,7 +8,7 @@ on:
     branches: [main]
     paths:
       - "content/**"
-      - "scripts/build-contenido.mjs"
+      - "scripts/**"
   workflow_dispatch: {}
 
 permissions:
@@ -32,14 +32,15 @@ jobs:
 
       - name: Generar las páginas y subirlas
         run: |
+          node scripts/sync-partials.mjs
           node scripts/build-contenido.mjs
-          if [ -z "$(git status --porcelain novedades.html index.html equipo.html articulos-academicos.html)" ]; then
+          if [ -z "$(git status --porcelain -- '*.html')" ]; then
             echo "Sin cambios en las páginas."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add novedades.html index.html equipo.html articulos-academicos.html
+          git add -- '*.html'
           git commit -m "Actualizar páginas desde el panel de contenidos"
           git pull --rebase
           git push

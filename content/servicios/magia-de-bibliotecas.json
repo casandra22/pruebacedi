@@ -1,0 +1,18 @@
+{
+  "titulo": "Magia de bibliotecas",
+  "categoria": "Especiales",
+  "niveles": [
+    "Nivel inicial",
+    "Primaria",
+    "Secundaria"
+  ],
+  "para_quien": "estudiantes desde Nivel Inicial hasta Secundaria",
+  "donde": [
+    "En CEDILIJ"
+  ],
+  "duracion": "nivel Inicial y Primer Ciclo, 60 minutos; Segundo Ciclo y Secundaria, 80 minutos.",
+  "resumen": "Visita guiada a nuestra Biblioteca para conocer su funcionamiento y sumar una actividad de promoción de lectura.",
+  "descripcion": "Una visita a nuestra Biblioteca Especializada en LIJ, con el ánimo de sensibilizar e informar sobre su funcionamiento. Incluye una breve actividad de promoción de lectura.",
+  "fotos": [],
+  "orden": 1
+}

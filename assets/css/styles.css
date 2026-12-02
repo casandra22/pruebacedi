@@ -1843,6 +1843,14 @@ main > section:last-of-type {
 .service-card-media {
   aspect-ratio: 4 / 3;
   color: var(--color-ink-soft);
+  overflow: hidden;
+}
+
+.service-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .service-card-body {
@@ -1930,6 +1938,19 @@ main > section:last-of-type {
 .service-dialog-media .pillar-media--placeholder {
   aspect-ratio: 4 / 3;
   color: var(--color-ink-soft);
+}
+
+.service-dialog-media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+/* Con una sola foto, ocupa todo el ancho en vez de media columna. */
+.service-dialog-media img:only-child {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 9;
 }
 
 .service-dialog-body {

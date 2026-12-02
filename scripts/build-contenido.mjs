@@ -3,6 +3,10 @@
 //   - Novedades: novedades.html y el resumen de las 3 últimas en index.html
 //   - Equipo: equipo.html (año actual, años anteriores, fundadoras y honoraries)
 //   - Artículos académicos: articulos-academicos.html
+//   - Servicios: servicios.html (tarjetas, ventanas de "Más información" y filtros)
+//   - Datos de contacto: contacto.html, el "¿Dónde y cuándo?" de
+//     biblioteca.html, las redes y los datos estructurados de index.html
+//     (el pie de página lo arma sync-partials.mjs con los mismos datos)
 // Solo reemplaza lo que está entre los marcadores <!-- ...:START --> y
 // <!-- ...:END --> de cada página. Sin dependencias externas.
 //
@@ -11,6 +15,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { loadContacto } from "./lib/contacto.mjs";
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 
@@ -59,7 +64,7 @@ function linkify(escapedText) {
   });
 }
 
-function bodyToHtml(cuerpo) {
+function bodyToHtml(cuerpo, indent = "                  ") {
   const lines = cuerpo.split(/\r?\n/).map((l) => l.trim()).filter((l) => l.length > 0);
   const blocks = [];
   let currentList = null;
@@ -74,11 +79,20 @@ function bodyToHtml(cuerpo) {
   }
   return blocks
     .map((b) => {
-      if (b.type === "p") return `                  <p>${linkify(escapeHtml(b.text))}</p>`;
-      const items = b.items.map((i) => `                    <li>${linkify(escapeHtml(i))}</li>`).join("\n");
-      return `                  <ul>\n${items}\n                  </ul>`;
+      if (b.type === "p") return `${indent}<p>${linkify(escapeHtml(b.text))}</p>`;
+      const items = b.items.map((i) => `${indent}  <li>${linkify(escapeHtml(i))}</li>`).join("\n");
+      return `${indent}<ul>\n${items}\n${indent}</ul>`;
     })
     .join("\n");
+}
+
+function slugify(s) {
+  return String(s)
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
 }
 
 function escapeRegex(s) {
@@ -392,10 +406,278 @@ function buildArticulos() {
   console.log(`Artículos académicos: ${articulos.length}.`);
 }
 
+// ---------- Servicios ----------
+
+// Mismo orden que las opciones de admin/config.yml: define el orden de
+// las categorías en la página y de las casillas de los filtros.
+const CATEGORIAS = ["Especiales", "Talleres", "Capacitaciones", "Consultoría y asistencia técnica", "Muestras itinerantes"];
+const NIVELES = ["Nivel inicial", "Primaria", "Secundaria", "Docentes y mediadores"];
+const DONDES = ["En CEDILIJ", "En tu institución"];
+
+const ICON_CAMARA =
+  '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>';
+const ICON_PERSONAS =
+  '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 9c1.7 0 3-1.3 3-3s-1.3-3-3-3"/><path d="M21 20c0-2.8-2-5.1-4.7-5.8"/></svg>';
+const ICON_RELOJ =
+  '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>';
+const ICON_LUGAR =
+  '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 0 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+const ICON_WHATSAPP =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>';
+const ICON_MAIL =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>';
+
+// "En CEDILIJ" + "En tu institución" -> "En CEDILIJ o en tu institución"
+function dondeTexto(dondes) {
+  return dondes.map((d, i) => (i ? d.charAt(0).toLowerCase() + d.slice(1) : d)).join(" o ");
+}
+
+function canonical(values, order) {
+  const set = new Set((values || []).map(str));
+  return order.filter((v) => set.has(v));
+}
+
+function buildServicios() {
+  const contacto = loadContacto(ROOT);
+  const servicios = readEntries("content/servicios")
+    .map((e) => ({
+      id: e._slug,
+      titulo: str(e.titulo),
+      categoria: str(e.categoria),
+      niveles: canonical(e.niveles, NIVELES),
+      paraQuien: str(e.para_quien) || "A confirmar",
+      donde: canonical(e.donde, DONDES),
+      duracion: str(e.duracion),
+      resumen: str(e.resumen),
+      descripcion: str(e.descripcion),
+      fotos: (e.fotos || [])
+        .map((f) => ({ src: localAsset(f.foto, `Servicio "${str(e.titulo)}"`), alt: str(f.alt) }))
+        .filter((f) => f.src),
+      orden: Number.isFinite(Number(e.orden)) && str(e.orden) !== "" ? Number(e.orden) : Infinity,
+    }))
+    .filter((s) => {
+      const ok = s.titulo && CATEGORIAS.includes(s.categoria) && s.donde.length && s.resumen;
+      if (!ok) console.warn(`Servicio "${s.titulo || s.id}" salteado: faltan título, categoría, dónde o resumen.`);
+      return ok;
+    })
+    .sort(
+      (a, b) =>
+        CATEGORIAS.indexOf(a.categoria) - CATEGORIAS.indexOf(b.categoria) ||
+        a.orden - b.orden ||
+        a.titulo.localeCompare(b.titulo, "es")
+    );
+
+  if (servicios.length === 0) {
+    throw new Error("No hay ningún servicio completo. Aborto sin tocar servicios.html.");
+  }
+
+  const consultaTexto = (s) => `Hola! Quiero consultar por la propuesta "${s.titulo}".`;
+  const waHref = (s) =>
+    contacto.whatsappDigits ? `https://wa.me/${contacto.whatsappDigits}?text=${encodeURIComponent(consultaTexto(s))}` : "";
+  const mailHref = (s) =>
+    contacto.email
+      ? `mailto:${contacto.email}?subject=${encodeURIComponent(`Consulta: ${s.titulo}`)}&body=${encodeURIComponent(consultaTexto(s))}`
+      : "";
+  const metaLi = (icon, label, value) =>
+    `              <li>${icon}<span><strong>${label}:</strong> ${escapeHtml(value)}</span></li>`;
+  const NEW_TAB_TEXT = NEW_TAB;
+
+  const tarjetas = servicios
+    .map((s) => {
+      const media = s.fotos.length
+        ? `            <div class="service-card-media">
+              <img src="${s.fotos[0].src}" alt="${escapeHtml(s.fotos[0].alt)}" loading="lazy">
+            </div>`
+        : `            <div class="service-card-media pillar-media--placeholder" aria-hidden="true">
+              ${ICON_CAMARA}
+              <span>Foto: ${escapeHtml(s.titulo)}</span>
+            </div>`;
+      const consultar = waHref(s)
+        ? `\n                <a class="btn btn-primary" href="${waHref(s)}" target="_blank" rel="noopener noreferrer">Consultar${NEW_TAB_TEXT}</a>`
+        : "";
+      return `          <article class="service-card" data-categoria="${escapeHtml(s.categoria)}" data-nivel="${escapeHtml(s.niveles.join("|"))}" data-donde="${escapeHtml(s.donde.join("|"))}" data-animate>
+${media}
+            <div class="service-card-body">
+              <span class="news-tag">${escapeHtml(s.categoria)}</span>
+              <h3>${escapeHtml(s.titulo)}</h3>
+              <ul class="service-card-meta">
+${metaLi(ICON_PERSONAS, "Para quién", s.paraQuien)}
+${metaLi(ICON_LUGAR, "Dónde", dondeTexto(s.donde))}
+              </ul>
+              <p class="service-card-resumen">${escapeHtml(s.resumen)}</p>
+              <div class="service-card-actions">
+                <button type="button" class="btn btn-outline" data-open-dialog="dialog-${s.id}">Más información</button>${consultar}
+              </div>
+            </div>
+          </article>`;
+    })
+    .join("\n\n");
+
+  const ventanas = servicios
+    .map((s) => {
+      const placeholder = (n) =>
+        `      <div class="pillar-media--placeholder" aria-hidden="true">${ICON_CAMARA}<span>Foto ${n}</span></div>`;
+      const media = s.fotos.length
+        ? s.fotos.map((f) => `      <img src="${f.src}" alt="${escapeHtml(f.alt)}" loading="lazy">`).join("\n")
+        : `${placeholder(1)}\n${placeholder(2)}`;
+      const meta = [metaLi(ICON_PERSONAS, "Para quién", s.paraQuien)];
+      if (s.duracion) meta.push(metaLi(ICON_RELOJ, "Duración", s.duracion));
+      meta.push(metaLi(ICON_LUGAR, "Dónde", dondeTexto(s.donde)));
+      const acciones = [];
+      if (waHref(s)) {
+        acciones.push(`        <a class="btn btn-primary" href="${waHref(s)}" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp${NEW_TAB_TEXT}</a>`);
+      }
+      if (mailHref(s)) acciones.push(`        <a class="btn btn-outline" href="${mailHref(s)}">Escribir un mail</a>`);
+      return `  <dialog class="service-dialog" id="dialog-${s.id}" aria-label="${escapeHtml(s.titulo)}">
+    <button class="lightbox-close" type="button" aria-label="Cerrar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="service-dialog-scroll">
+    <div class="service-dialog-media">
+${media}
+    </div>
+    <div class="service-dialog-body">
+      <h2>${escapeHtml(s.titulo)}</h2>
+      <ul class="service-card-meta">
+${meta.join("\n")}
+      </ul>
+${bodyToHtml(s.descripcion, "      ")}
+      <div class="service-dialog-actions">
+${acciones.join("\n")}
+      </div>
+    </div>
+    </div>
+  </dialog>`;
+    })
+    .join("\n\n");
+
+  const grupo = (titulo, prefijo, attr, valores) =>
+    `                <div class="service-filter-group">
+                  <h3>${titulo}</h3>
+                  <ul>
+${valores
+  .map((v) => `              <li><input type="checkbox" id="filtro-${prefijo}-${slugify(v)}" data-filter-${attr}="${escapeHtml(v)}"><label for="filtro-${prefijo}-${slugify(v)}">${escapeHtml(v)}</label></li>`)
+  .join("\n")}
+                  </ul>
+                </div>`;
+  const usados = (key, order) => order.filter((v) => servicios.some((s) => [].concat(s[key]).includes(v)));
+  const filtros = [
+    grupo("Categoría", "cat", "categoria", usados("categoria", CATEGORIAS)),
+    grupo("Nivel / público", "nivel", "nivel", usados("niveles", NIVELES)),
+    grupo("Dónde", "donde", "donde", usados("donde", DONDES)),
+  ].join("\n");
+
+  updateFile("servicios.html", [
+    ["<!-- SERVICIOS:FILTROS:START -->", "<!-- SERVICIOS:FILTROS:END -->", filtros, "                "],
+    ["<!-- SERVICIOS:TARJETAS:START -->", "<!-- SERVICIOS:TARJETAS:END -->", tarjetas, "          "],
+    ["<!-- SERVICIOS:VENTANAS:START -->", "<!-- SERVICIOS:VENTANAS:END -->", ventanas, "  "],
+  ]);
+
+  console.log(`Servicios: ${servicios.length}.`);
+}
+
+// ---------- Datos de contacto ----------
+
+function buildContacto() {
+  const c = loadContacto(ROOT);
+
+  const metodos = [];
+  if (c.whatsappDigits) {
+    metodos.push(`          <a class="btn btn-primary" href="https://wa.me/${c.whatsappDigits}" target="_blank" rel="noopener noreferrer">
+            ${ICON_WHATSAPP}
+            WhatsApp${NEW_TAB}
+          </a>`);
+  }
+  if (c.email) {
+    metodos.push(`          <a class="btn btn-primary" href="mailto:${escapeHtml(c.email)}">
+            ${ICON_MAIL}
+            ${escapeHtml(c.email)}
+          </a>`);
+  }
+
+  const mapaLink = c.mapa_link
+    ? `\n            <a class="footer-map-link" href="${escapeHtml(c.mapa_link)}" target="_blank" rel="noopener noreferrer">Ver mapa más grande${NEW_TAB}</a>`
+    : "";
+  const visitanos = `          <li data-animate>
+            <div>
+              <strong>Dirección</strong>
+              <span>${escapeHtml(c.direccion)}</span>
+            </div>
+            <div class="footer-map">
+              <iframe class="footer-map-embed" src="${escapeHtml(c.mapaEmbed)}" title="Mapa: CEDILIJ, ${escapeHtml(c.direccion)}" loading="lazy"></iframe>
+            </div>${mapaLink}
+          </li>
+          <li data-animate>
+            <div>
+              <strong>Horarios de atención</strong>
+              <span>${c.horariosLineas.map(escapeHtml).join(".<br>")}${c.horariosLineas.length ? "." : ""}</span>
+            </div>
+          </li>`;
+
+  const biblioteca = `              <p>${escapeHtml([`En ${c.direccion}`, ...c.horariosLineas].join(". "))}.</p>`;
+
+  const redes = [
+    [c.instagram, "Instagram"],
+    [c.canal_whatsapp, "Canal de WhatsApp"],
+    [c.facebook, "Facebook"],
+  ]
+    .filter(([url]) => url)
+    .map(([url, label]) => `            <a class="btn btn-primary" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${label}${NEW_TAB}</a>`)
+    .join("\n");
+
+  // Datos para buscadores (schema.org). Los horarios quedan afuera: se
+  // cargan como texto libre y no se pueden traducir de forma confiable
+  // al formato estructurado; mejor no declarar un horario equivocado.
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "Library",
+    name: "CEDILIJ",
+    alternateName: "Centro de Difusión e Investigación de Literatura Infantil y Juvenil",
+    description:
+      "CEDILIJ es una organización que promueve, investiga y difunde la literatura infantil y juvenil desde Córdoba, Argentina, con talleres y actividades varias y una biblioteca y sala de lectura abiertas a toda la comunidad.",
+    url: "https://cedilij.com.ar/",
+    logo: "https://cedilij.com.ar/assets/img/logo-cedilij.png",
+    image: "https://cedilij.com.ar/assets/img/og-image.jpg",
+  };
+  if (c.email) ld.email = c.email;
+  if (c.whatsappDigits) ld.telephone = `+${c.whatsappDigits}`;
+  ld.address = {
+    "@type": "PostalAddress",
+    streetAddress: [c.calle, c.barrio].filter(Boolean).join(", "),
+    addressLocality: c.ciudad,
+    addressRegion: "Córdoba",
+    addressCountry: "AR",
+  };
+  const sameAs = [c.instagram, c.facebook].filter(Boolean);
+  if (sameAs.length) ld.sameAs = sameAs;
+  const ldJson = JSON.stringify(ld, null, 2)
+    .split("\n")
+    .map((l) => `  ${l}`)
+    .join("\n")
+    .replace(/</g, "\\u003c");
+  const ldHtml = `  <script type="application/ld+json">\n${ldJson}\n  </script>`;
+
+  updateFile("contacto.html", [
+    ["<!-- CONTACTO:METODOS:START -->", "<!-- CONTACTO:METODOS:END -->", metodos.join("\n"), "          "],
+    ["<!-- CONTACTO:VISITANOS:START -->", "<!-- CONTACTO:VISITANOS:END -->", visitanos, "          "],
+  ]);
+  updateFile("biblioteca.html", [
+    ["<!-- CONTACTO:BIBLIOTECA:START -->", "<!-- CONTACTO:BIBLIOTECA:END -->", biblioteca, "              "],
+  ]);
+  updateFile("index.html", [
+    ["<!-- CONTACTO:REDES:START -->", "<!-- CONTACTO:REDES:END -->", redes, "            "],
+    ["<!-- CONTACTO:DATOS-ESTRUCTURADOS:START -->", "<!-- CONTACTO:DATOS-ESTRUCTURADOS:END -->", ldHtml, "  "],
+  ]);
+
+  console.log("Datos de contacto: aplicados en Contacto, Biblioteca e Inicio.");
+}
+
 try {
   buildNovedades();
   buildEquipo();
   buildArticulos();
+  buildServicios();
+  buildContacto();
 } catch (err) {
   console.error(err.message);
   process.exit(1);

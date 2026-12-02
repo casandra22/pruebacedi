@@ -1,0 +1,21 @@
+{
+  "whatsapp": "+54 9 351 817-5972",
+  "email": "cedilijargentina@gmail.com",
+  "calle": "Pasaje Revol 56",
+  "barrio": "B.º Güemes",
+  "ciudad": "Córdoba",
+  "mapa_link": "https://maps.app.goo.gl/PSmqAt9gFaP3ftS48",
+  "horarios": [
+    {
+      "dias": "Martes y jueves",
+      "horas": "9:30 a 12:30 h y 14:30 a 17:30 h"
+    },
+    {
+      "dias": "Sábados (cada 15 días)",
+      "horas": "17 a 20 h"
+    }
+  ],
+  "instagram": "https://www.instagram.com/cedilij/",
+  "facebook": "https://www.facebook.com/cedilij/",
+  "canal_whatsapp": "https://whatsapp.com/channel/0029VbDVmXAIt5rsOE6aBs2m"
+}

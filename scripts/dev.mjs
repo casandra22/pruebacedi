@@ -62,6 +62,7 @@ fs.watch(path.join(ROOT, "content"), { recursive: true }, () => {
   clearTimeout(timer);
   timer = setTimeout(() => {
     console.log("\nCambió el contenido, regenerando las páginas…");
+    spawnSync(process.execPath, [path.join(ROOT, "scripts", "sync-partials.mjs")], { stdio: "ignore" });
     spawnSync(process.execPath, [path.join(ROOT, "scripts", "build-contenido.mjs")], { stdio: "inherit" });
   }, 400);
 });

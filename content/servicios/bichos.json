@@ -1,0 +1,18 @@
+{
+  "titulo": "Bichos",
+  "categoria": "Talleres",
+  "niveles": [
+    "Nivel inicial",
+    "Primaria"
+  ],
+  "para_quien": "niñes de Nivel Inicial y Primario",
+  "donde": [
+    "En CEDILIJ",
+    "En tu institución"
+  ],
+  "duracion": "n. Inicial 40 minutos; N. Primario 80 minutos",
+  "resumen": "Taller sobre el mundo de los insectos a través de cuentos, coplas, juegos y libros de divulgación.",
+  "descripcion": "El taller ofrece un acercamiento al mundo de los insectos con la palabra, el juego y la lectura, desde diversas miradas: cuentos, coplas, juegos de tradición oral, poesías y libros de divulgación científica.",
+  "fotos": [],
+  "orden": 2
+}

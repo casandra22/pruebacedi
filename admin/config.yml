@@ -80,6 +80,97 @@ collections:
         hint: Tiene que empezar con https://
         pattern: ['^(https?://.+)?$', 'Tiene que empezar con http:// o https://']
 
+  - name: servicios
+    label: Servicios
+    label_singular: Servicio
+    description: "Una ficha por propuesta. Con cada ficha se arman la tarjeta, la ventana de «Más información», los botones de consulta y los filtros de la página Servicios."
+    folder: content/servicios
+    format: json
+    create: true
+    identifier_field: titulo
+    slug: "{{slug}}"
+    summary: "{{categoria}} · {{titulo}}"
+    sortable_fields:
+      fields: [categoria, titulo]
+      default:
+        field: categoria
+        direction: ascending
+    fields:
+      - name: titulo
+        label: Título
+        widget: string
+      - name: categoria
+        label: Categoría
+        widget: select
+        options:
+          - Especiales
+          - Talleres
+          - Capacitaciones
+          - Consultoría y asistencia técnica
+          - Muestras itinerantes
+      - name: niveles
+        label: Nivel / público (para los filtros)
+        widget: select
+        multiple: true
+        required: false
+        hint: Marcá todos los que correspondan. Si no marcás ninguno, la propuesta no aparece al filtrar por nivel.
+        options:
+          - Nivel inicial
+          - Primaria
+          - Secundaria
+          - Docentes y mediadores
+      - name: para_quien
+        label: Para quién (opcional)
+        widget: string
+        required: false
+        hint: 'Cómo se muestra en la tarjeta, por ejemplo "estudiantes desde Nivel Inicial hasta Secundaria". Si lo dejás vacío, dice "A confirmar".'
+      - name: donde
+        label: Dónde
+        widget: select
+        multiple: true
+        min: 1
+        options:
+          - En CEDILIJ
+          - En tu institución
+      - name: duracion
+        label: Duración (opcional)
+        widget: string
+        required: false
+        hint: 'Por ejemplo "80 minutos". Se muestra en la ventana de «Más información».'
+      - name: resumen
+        label: Resumen
+        widget: text
+        hint: Una o dos oraciones para la tarjeta, máximo 140 caracteres.
+        pattern: ['^[\s\S]{0,140}$', 'El resumen tiene que tener 140 caracteres o menos.']
+      - name: descripcion
+        label: Descripción completa
+        widget: text
+        hint: "Se muestra en la ventana de «Más información». Cada renglón es un párrafo; para hacer una lista, empezá cada renglón con un guion y un espacio (- ). Los links se activan solos."
+      - name: fotos
+        label: Fotos (opcional, hasta 2)
+        label_singular: foto
+        widget: list
+        required: false
+        max: 2
+        hint: La primera se usa en la tarjeta; en la ventana de «Más información» se ven las dos. Sin fotos, se muestra un recuadro gris.
+        fields:
+          - name: foto
+            label: Foto
+            widget: image
+            media_folder: /assets/img/servicios
+            public_folder: /assets/img/servicios
+          - name: alt
+            label: Descripción de la foto
+            widget: string
+            hint: "Para quienes no pueden ver la imagen: contá qué se ve en ella. Máximo 150 caracteres."
+            pattern: ['^.{0,150}$', 'Tiene que tener 150 caracteres o menos.']
+      - name: orden
+        label: Posición dentro de su categoría (opcional)
+        widget: number
+        value_type: int
+        required: false
+        hint: 1 para que aparezca primera, 2 segunda, etc. Las que no tienen número van al final, en orden alfabético.
+
   - name: equipo
     label: Equipo
     label_singular: Año
@@ -204,3 +295,65 @@ collections:
         hint: Si subís el PDF, el sitio lo usa en lugar del link.
         media_folder: /assets/docs/articulos
         public_folder: /assets/docs/articulos
+
+  - name: contacto
+    label: Datos de contacto
+    files:
+      - name: contacto
+        label: Datos de contacto
+        file: content/contacto.json
+        description: "Se usan en el pie de todas las páginas, en Contacto, en los horarios de Biblioteca, en los botones de consulta de Servicios y en los botones de redes del inicio. Cambiándolos acá se actualiza todo el sitio."
+        fields:
+          - name: whatsapp
+            label: WhatsApp
+            widget: string
+            hint: 'Tal como se muestra, por ejemplo "+54 9 351 817-5972". Todos los botones de WhatsApp del sitio usan este número.'
+          - name: email
+            label: Mail
+            widget: string
+            pattern: ['^[^@\s]+@[^@\s]+\.[^@\s]+$', 'Revisá que sea una dirección de mail válida.']
+          - name: calle
+            label: Calle y número
+            widget: string
+          - name: barrio
+            label: Barrio (opcional)
+            widget: string
+            required: false
+          - name: ciudad
+            label: Ciudad
+            widget: string
+          - name: mapa_link
+            label: Link al mapa (opcional)
+            widget: string
+            required: false
+            hint: El link de Google Maps para el botón "Ver mapa más grande".
+            pattern: ['^(https?://.+)?$', 'Tiene que empezar con http:// o https://']
+          - name: horarios
+            label: Horarios de atención
+            label_singular: franja horaria
+            widget: list
+            summary: "{{dias}}"
+            fields:
+              - name: dias
+                label: Días
+                widget: string
+                hint: 'Por ejemplo: "Martes y jueves".'
+              - name: horas
+                label: Horario
+                widget: string
+                hint: 'Por ejemplo: "9:30 a 12:30 h y 14:30 a 17:30 h".'
+          - name: instagram
+            label: Instagram (opcional)
+            widget: string
+            required: false
+            pattern: ['^(https?://.+)?$', 'Tiene que empezar con http:// o https://']
+          - name: facebook
+            label: Facebook (opcional)
+            widget: string
+            required: false
+            pattern: ['^(https?://.+)?$', 'Tiene que empezar con http:// o https://']
+          - name: canal_whatsapp
+            label: Canal de WhatsApp (opcional)
+            widget: string
+            required: false
+            pattern: ['^(https?://.+)?$', 'Tiene que empezar con http:// o https://']
